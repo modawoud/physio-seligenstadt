@@ -49,6 +49,42 @@
           </form>
         </div>
 
+
+        <form class="form-grid" id="booking-form">
+  <div class="form-row">
+    <div>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required placeholder="Max Mustermann" />
+    </div>
+    <div>
+      <label for="email">E-Mail (für Bestätigung)</label>
+      <input id="email" name="email" type="email" required placeholder="name@beispiel.de" />
+    </div>
+  </div>
+  <div class="form-row">
+    <div>
+      <label for="phone">Telefon</label>
+      <input id="phone" name="phone" type="tel" required placeholder="06182 ..." />
+    </div>
+    <div>
+      <label for="wunschtermin">Wunschtermin</label>
+      <input id="wunschtermin" name="wunschtermin" type="date" required />
+    </div>
+  </div>
+  <div>
+    <label for="msg">Anliegen / Rezeptart</label>
+    <textarea id="msg" name="message" rows="3" placeholder="Bitte keine Diagnosen angeben – nur z. B. Krankengymnastik, Manuelle Therapie..."></textarea>
+  </div>
+  <label class="check">
+    <input type="checkbox" required />
+    <span>Ich habe die Datenschutzerklärung zur Kenntnis genommen. Die Anfrage ist unverbindlich bis zur Bestätigung durch die Praxis.</span>
+  </label>
+  <button class="btn btn-navy" type="submit" id="submit-btn">Termin unverbindlich anfragen</button>
+  <p id="form-status" style="margin:0;font-weight:600;font-size:0.9rem;"></p>
+</form>
+
+
+
         <div class="panel-dark">
           <span class="eyebrow">Praxis &amp; Karriere</span>
           <h2>Direktkontakt</h2>
@@ -61,6 +97,8 @@
       </div>
     </section>
   </main>
+
+  
 
   <footer class="site-footer">
     <div class="wrap footer-bottom">
