@@ -50,3 +50,36 @@ if (form) {
 document.querySelectorAll(".year").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
+
+  const SCRIPT_URL = "HIER_DEINE_WEB_APP_URL_EINFUEGEN";
+  const bookingForm = document.getElementById("booking-form");
+  const statusEl = document.getElementById("form-status");
+  const submitBtn = document.getElementById("submit-btn");
+
+  bookingForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    statusEl.style.color = "var(--navy-900)";
+    statusEl.textContent = "Anfrage wird gesendet…";
+
+    try {
+      const formData = new FormData(bookingForm);
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: new URLSearchParams(formData)
+      });
+      const json = await res.json();
+      if (json.ok) {
+        statusEl.style.color = "#1b7f4c";
+        statusEl.textContent = "Vielen Dank! Ihre Anfrage wurde gesendet. Sie erhalten eine Bestätigung oder Rückmeldung per E-Mail.";
+        bookingForm.reset();
+      } else {
+        throw new Error(json.error || "Fehler");
+      }
+    } catch (err) {
+      statusEl.style.color = "#b02a37";
+      statusEl.textContent = "Senden fehlgeschlagen. Bitte rufen Sie uns kurz unter 06182 2 96 45 an.";
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
