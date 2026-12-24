@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team | PhysioTeam am Wasserturm</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><img src="logo_physiotheam_amWasserturm.png" alt="Logo PhysioTeam am Wasserturm" /></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false">Menü</button>
+      <nav class="nav" id="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="physiotherapie.html">Physiotherapie</a></li>
+          <li><a href="praxis.html">Praxis</a></li>
+          <li><a class="active" href="team.html">Team</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+        <a class="btn btn-gold" href="kontakt.html">Termin anfragen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-sub">
+      <div class="wrap">
+        <span class="eyebrow">Menschen &amp; Haltung</span>
+        <h1>Unser Team</h1>
+        <p>Das PhysioTeam der Praxis Hasem Nazzal M.Sc.PT steht für Kompetenz und Fachwissen.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="quote-box">
+          <div>
+            <blockquote>„Wir leben für unseren Beruf !“</blockquote>
+            <p style="margin:0.5rem 0 0;color:var(--muted);">Das PhysioTeam der Praxis Hasem Nazzal M.Sc.PT steht für Kompetenz und Fachwissen.</p>
+          </div>
+          <ul class="values">
+            <li>Die Physiotherapeuten als professionelle Wegbegleiter</li>
+            <li>mit individuell abgestimmten Therapien</li>
+            <li>wir fördern Körperwahrnehmung und</li>
+            <li>mobilisieren, dehnen, stabilisieren und kräftigen</li>
+            <li>Patienten kommen mit einfachen Mitteln ohne viel Aufwand</li>
+            <li>Schritt für Schritt ans Ziel, zurück in den Alltag</li>
+            <li>Patienten üben nach dem Aufstehen, in der Mittagspause</li>
+            <li>oder abends vor dem Zubettgehen.</li>
+          </ul>
+        </div>
+
+        <div class="filters">
+          <button class="filter-btn active" data-filter="all" type="button">Alle</button>
+          <button class="filter-btn" data-filter="physio" type="button">Physiotherapie</button>
+          <button class="filter-btn" data-filter="hp" type="button">Heilpraktik</button>
+          <button class="filter-btn" data-filter="rezeption" type="button">Rezeption</button>
+        </div>
+
+        <div class="team-split">
+          <figure class="team-photo">
+            <img src="team.jpg" alt="Gruppenfoto des PhysioTeams am Wasserturm" />
+            <figcaption>
+              <strong style="color:var(--gold-300);">PhysioTeam am Wasserturm</strong>
+              <span>Es fehlen: Anne Otte (Physiotherapeutin) &amp; Michaela Hörber (Rezeption)</span>
+            </figcaption>
+          </figure>
+          <div>
+            <div class="member-row" data-group="physio"><div><strong>Anja Rädel</strong><span>Physiotherapeutin</span></div><span class="badge">Physio</span></div>
+            <div class="member-row" data-group="physio"><div><strong>Simone Zöller</strong><span>Physiotherapeutin</span></div><span class="badge">Physio</span></div>
+            <div class="member-row" data-group="hp physio"><div><strong>Bernhard Hirsch</strong><span>Physiotherapeut, Heilpraktiker, ehemaliger Praxisinhaber</span></div><span class="badge">HP · Physio</span></div>
+            <div class="member-row" data-group="physio"><div><strong>Sandra Düll</strong><span>Physiotherapeutin</span></div><span class="badge">Physio</span></div>
+            <div class="member-row" data-group="hp physio"><div><strong>Angelika Hirsch</strong><span>Physiotherapeutin, Heilpraktikerin</span></div><span class="badge">HP · Physio</span></div>
+            <div class="member-row" data-group="physio"><div><strong>Theresa Delventhal</strong><span>Physiotherapeutin, M.Sc.</span></div><span class="badge">M.Sc.</span></div>
+            <div class="member-row" data-group="physio"><div><strong>Christina Bickert</strong><span>Physiotherapeutin</span></div><span class="badge">Physio</span></div>
+            <div class="member-row" data-group="rezeption"><div><strong>Ingrid Leibold</strong><span>Rezeption</span></div><span class="badge">Rezeption</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom">
+      <span>© <span class="year"></span> PhysioTeam am Wasserturm</span>
+      <a href="kontakt.html">Kontakt &amp; Bewerbung</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

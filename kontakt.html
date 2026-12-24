@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontakt | PhysioTeam am Wasserturm</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><img src="logo_physiotheam_amWasserturm.png" alt="Logo PhysioTeam am Wasserturm" /></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false">Menü</button>
+      <nav class="nav" id="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="physiotherapie.html">Physiotherapie</a></li>
+          <li><a href="praxis.html">Praxis</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a class="active" href="kontakt.html">Kontakt</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-sub">
+      <div class="wrap">
+        <span class="eyebrow">Erreichbarkeit</span>
+        <h1>Kontakt &amp; Stellenangebot</h1>
+        <p>Kortenbacher Weg 2–10 · 63500 Seligenstadt · Tel. 06182 2 96 45</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid-2" style="align-items:start;">
+        <div class="card card-gold-top">
+          <span class="eyebrow">Anfrage</span>
+          <h2>Termin oder Rezept anfragen</h2>
+          <form class="form-grid" id="inquiry-form">
+            <div class="form-row">
+              <div><label for="name">Name</label><input id="name" type="text" required /></div>
+              <div><label for="phone">Telefon</label><input id="phone" type="tel" required /></div>
+            </div>
+            <div><label for="msg">Nachricht</label><textarea id="msg" rows="4"></textarea></div>
+            <label class="check"><input type="checkbox" required /><span>Datenschutzhinweis zur Kenntnis genommen.</span></label>
+            <button class="btn btn-navy" type="submit">Anfrage absenden</button>
+            <p id="form-status" style="margin:0;color:var(--gold-600);font-weight:600;font-size:0.88rem;"></p>
+          </form>
+        </div>
+
+        <div class="panel-dark">
+          <span class="eyebrow">Praxis &amp; Karriere</span>
+          <h2>Direktkontakt</h2>
+          <p>Tel. <a href="tel:+49618229645" style="color:var(--gold-300);">06182 2 96 45</a> · Fax 06182 82 65 920</p>
+          <p style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.16);">
+            <strong style="color:var(--gold-300);display:block;margin-bottom:0.35rem;">Stellenangebot</strong>
+            Sie möchten unser Team verstärken? Rufen Sie uns gerne an.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom">
+      <span>© <span class="year"></span> PhysioTeam am Wasserturm</span>
+      <span>www.physiotherapie-seligenstadt.de</span>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

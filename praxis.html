@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Praxis | PhysioTeam am Wasserturm</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><img src="logo_physiotheam_amWasserturm.png" alt="Logo PhysioTeam am Wasserturm" /></a>
+      <button class="burger" id="burger" type="button" aria-expanded="false">Menü</button>
+      <nav class="nav" id="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Start</a></li>
+          <li><a href="physiotherapie.html">Physiotherapie</a></li>
+          <li><a class="active" href="praxis.html">Praxis</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+        <a class="btn btn-gold" href="kontakt.html">Termin anfragen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-sub">
+      <div class="wrap">
+        <span class="eyebrow">Einblicke</span>
+        <h1>Unsere Praxis</h1>
+        <p>Klicken Sie auf ein Foto zur Großansicht. Legen Sie Ihre Praxisfotos als <code>praxis-1.jpg</code> bis <code>praxis-4.jpg</code> im selben Ordner ab.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="grid-4">
+          <button class="gallery-tile" type="button" data-img="praxis-1.jpg" data-caption="Empfang & Anmeldung">
+            <img src="praxis-1.jpg" alt="Empfang und Anmeldung" onerror="this.style.opacity='0.2'" />
+            <span>Empfang &amp; Anmeldung</span>
+          </button>
+          <button class="gallery-tile" type="button" data-img="praxis-2.jpg" data-caption="Behandlungsraum 1">
+            <img src="praxis-2.jpg" alt="Behandlungsraum 1" onerror="this.style.opacity='0.2'" />
+            <span>Behandlungsraum 1</span>
+          </button>
+          <button class="gallery-tile" type="button" data-img="praxis-3.jpg" data-caption="Schlingentisch & Therapiebereich">
+            <img src="praxis-3.jpg" alt="Therapiebereich" onerror="this.style.opacity='0.2'" />
+            <span>Therapiebereich</span>
+          </button>
+          <button class="gallery-tile" type="button" data-img="praxis-4.jpg" data-caption="Übungsbereich">
+            <img src="praxis-4.jpg" alt="Übungsbereich" onerror="this.style.opacity='0.2'" />
+            <span>Übungsbereich</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-box">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption"></p>
+      <button class="btn btn-gold" id="lightbox-close" type="button">Schließen</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap footer-bottom">
+      <span>© <span class="year"></span> PhysioTeam am Wasserturm</span>
+      <a href="kontakt.html">Kontakt &amp; Anfahrt</a>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>

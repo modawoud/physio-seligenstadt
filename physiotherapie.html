@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Physiotherapie | PhysioTeam am Wasserturm</title>
+  <meta
+    name="description"
+    content="Therapiemaßnahmen der Praxis für Physiotherapie am Wasserturm in Seligenstadt: Krankengymnastik, Manuelle Therapie, PNF, Lymphdrainage, CMD und Beckenbodentraining."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Ergänzungen für ein moderneres Leistungs-Layout */
+    .therapy-shell {
+      display: grid;
+      grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.35fr);
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .therapy-sticky {
+      position: sticky;
+      top: 112px;
+      background: linear-gradient(160deg, var(--navy-950), var(--navy-800));
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 2.25rem;
+      border: 1px solid var(--gold-line);
+      box-shadow: var(--shadow);
+    }
+
+    .therapy-sticky h2 {
+      margin: 0.25rem 0 0.9rem;
+      font-size: 2.1rem;
+      color: var(--gold-300);
+      line-height: 1.08;
+    }
+
+    .therapy-sticky p {
+      margin: 0 0 1.5rem;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 0.96rem;
+    }
+
+    .pill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pill-tags span {
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      background: rgba(235, 209, 147, 0.14);
+      border: 1px solid rgba(235, 209, 147, 0.35);
+      color: var(--gold-300);
+    }
+
+    .therapy-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.35rem;
+    }
+
+    .therapy-count {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .catalog {
+      display: grid;
+      gap: 0.85rem;
+    }
+
+    .catalog-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.35rem 1.5rem;
+      display: grid;
+      grid-template-columns: 52px 1fr auto;
+      gap: 1rem;
+      align-items: center;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .catalog-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-500);
+      box-shadow: 0 14px 32px rgba(6, 20, 38, 0.07);
+    }
+
+    .catalog-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--gold-600);
+      line-height: 1;
+    }
+
+    .catalog-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .catalog-sub {
+      margin: 0.25rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .catalog-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--navy-900);
+      background: var(--gold-100);
+      border: 1px solid var(--gold-line);
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cta-banner {
+      margin-top: 3rem;
+      background: var(--surface);
+      border: 1px solid var(--gold-line);
+      border-left: 5px solid var(--gold-500);
+      border-radius: var(--radius);
+      padding: 2rem 2.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-banner h2 {
+      margin: 0 0 0.25rem;
+      font-size: 1.9rem;
+      color: var(--navy-900);
+    }
+
+    .cta-banner p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    @media (max-width: 960px) {
+      .therapy-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .therapy-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .catalog-item {
+        grid-template-columns: 40px 1fr;
+      }
+
+      .catalog-chip {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <span>Kortenbacher Weg 2–10 · 63500 Seligenstadt</span>
+      <span>Tel.: <a href="tel:+49618229645">06182 2 96 45</a></span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html">
+        <img src="logo_physiotheam_amWasserturm.png" alt="Logo PhysioTeam am Wasserturm" />
+      </a>
+      <button class="burger" id="burger" type="button" aria-expanded="false">Menü</button>
+      <nav class="nav" id="nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Start</a></li>
+          <li><a class="active" href="physiotherapie.html">Physiotherapie</a></li>
+          <li><a href="praxis.html">Praxis</a></li>
+          <li><a href="team.html">Team</a></li>
+          <li><a href="kontakt.html">Kontakt</a></li>
+        </ul>
+        <a class="btn btn-gold" href="kontakt.html">Termin anfragen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-sub">
+      <div class="wrap">
+        <span class="eyebrow">Leistungen &amp; Therapie</span>
+        <h1>Physiotherapie</h1>
+        <p>Folgende Therapiemaßnahmen bieten wir in unserer Praxis an.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="therapy-shell">
+          <aside class="therapy-sticky">
+            <span class="eyebrow">Grundlagen</span>
+            <h2>Natürliches Heilverfahren</h2>
+            <p>
+              Die Physiotherapie zählt zu den natürlichen Heilverfahren und nutzt passive und aktiv
+              ausgeführte Bewegungen zur Heilung und Vorbeugung von Erkrankungen. So findet sie
+              Anwendung in der Prävention, Therapie und Rehabilitation.
+            </p>
+            <div class="pill-tags">
+              <span>Prävention</span>
+              <span>Therapie</span>
+              <span>Rehabilitation</span>
+            </div>
+            <a class="btn btn-gold" href="kontakt.html" style="width:100%;">Rezept &amp; Termin anfragen</a>
+          </aside>
+
+          <div>
+            <div class="therapy-toolbar">
+              <div class="filters" id="therapy-filters" style="margin-bottom:0;">
+                <button class="filter-btn active" data-cat="all" type="button">Alle (9)</button>
+                <button class="filter-btn" data-cat="bewegung" type="button">Bewegung &amp; Neuro</button>
+                <button class="filter-btn" data-cat="physikalisch" type="button">Physikalisch &amp; Lymph</button>
+                <button class="filter-btn" data-cat="spezial" type="button">CMD &amp; Beckenboden</button>
+              </div>
+              <span class="therapy-count" id="therapy-count">9 Therapiemaßnahmen</span>
+            </div>
+
+            <div class="catalog" id="catalog">
+              <article class="catalog-item" data-cat="bewegung">
+                <div class="catalog-num">01</div>
+                <div>
+                  <h3 class="catalog-title">Krankengymnastik</h3>
+                  <p class="catalog-sub">Aktive und passive Mobilisation, Kräftigung und Stabilisation.</p>
+                </div>
+                <span class="catalog-chip">Bewegung</span>
+              </article>
+
+              <article class="catalog-item" data-cat="bewegung">
+                <div class="catalog-num">02</div>
+                <div>
+                  <h3 class="catalog-title">Manuelle Therapie</h3>
+                  <p class="catalog-sub">Gezielte Untersuchung und Behandlung von Gelenk- und Funktionsstörungen.</p>
+                </div>
+                <span class="catalog-chip">Bewegung</span>
+              </article>
+
+              <article class="catalog-item" data-cat="bewegung">
+                <div class="catalog-num">03</div>
+                <div>
+                  <h3 class="catalog-title">Behandlung auf neurophysiologischer Grundlage</h3>
+                  <p class="catalog-sub">PNF (Erwachsene) – Förderung neuromuskulärer Steuerung und Koordination.</p>
+                </div>
+                <span class="catalog-chip">PNF</span>
+              </article>
+
+              <article class="catalog-item" data-cat="bewegung">
+                <div class="catalog-num">04</div>
+                <div>
+                  <h3 class="catalog-title">Traktionsbehandlung im Schlingentisch</h3>
+                  <p class="catalog-sub">Entlastende Lagerung und schonende Zugbehandlung für Gelenke und Wirbelsäule.</p>
+                </div>
+                <span class="catalog-chip">Entlastung</span>
+              </article>
+
+              <article class="catalog-item" data-cat="physikalisch">
+                <div class="catalog-num">05</div>
+                <div>
+                  <h3 class="catalog-title">Wärme-, Kälte- und Elektrotherapie</h3>
+                  <p class="catalog-sub">Gezielte Durchblutungs-, Schmerz- und Muskelregulation.</p>
+                </div>
+                <span class="catalog-chip">Physikalisch</span>
+              </article>
+
+              <article class="catalog-item" data-cat="physikalisch">
+                <div class="catalog-num">06</div>
+                <div>
+                  <h3 class="catalog-title">Ultraschall-Wärmebehandlung</h3>
+                  <p class="catalog-sub">Tiefenwirksame Mikromassage und Erwärmung lokaler Gewebestrukturen.</p>
+                </div>
+                <span class="catalog-chip">Ultraschall</span>
+              </article>
+
+              <article class="catalog-item" data-cat="physikalisch">
+                <div class="catalog-num">07</div>
+                <div>
+                  <h3 class="catalog-title">Manuelle Lymphdrainage</h3>
+                  <p class="catalog-sub">Entstauende Therapie zur Reduktion von Schwellungen und Ödemen.</p>
+                </div>
+                <span class="catalog-chip">Lymphdrainage</span>
+              </article>
+
+              <article class="catalog-item" data-cat="spezial">
+                <div class="catalog-num">08</div>
+                <div>
+                  <h3 class="catalog-title">CMD Behandlung</h3>
+                  <p class="catalog-sub">Therapie bei craniomandibulären Dysfunktionen im Kiefer- und Nackenbereich.</p>
+                </div>
+                <span class="catalog-chip">Spezial</span>
+              </article>
+
+              <article class="catalog-item" data-cat="spezial">
+                <div class="catalog-num">09</div>
+                <div>
+                  <h3 class="catalog-title">Beckenbodentraining</h3>
+                  <p class="catalog-sub">Aufbau, Koordination und Entspannung der Beckenbodenmuskulatur.</p>
+                </div>
+                <span class="catalog-chip">Spezial</span>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="cta-banner">
+          <div>
+            <h2>Unsicher, welche Maßnahme zu Ihrer Verordnung passt?</h2>
+            <p>Wir beraten Sie gerne persönlich unter 06182 2 96 45.</p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-gold" href="tel:+49618229645">Jetzt anrufen</a>
+            <a class="btn btn-navy" href="kontakt.html">Kontaktseite</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <img src="logo_physiotheam_amWasserturm.png" alt="Logo PhysioTeam am Wasserturm" />
+          </div>
+          <p style="margin:0;max-width:36ch;">Praxis für Physiotherapie – Hasem Nazzal M.Sc.PT · Seligenstadt</p>
+        </div>
+        <div>
+          <h3>Seiten</h3>
+          <p style="margin:0;line-height:2;">
+            <a href="index.html">Start</a><br />
+            <a href="physiotherapie.html">Physiotherapie</a><br />
+            <a href="praxis.html">Praxis</a><br />
+            <a href="team.html">Team</a><br />
+            <a href="kontakt.html">Kontakt</a>
+          </p>
+        </div>
+        <div>
+          <h3>Kontakt</h3>
+          <p style="margin:0;line-height:1.9;">Kortenbacher Weg 2–10<br />63500 Seligenstadt<br />Tel. 06182 2 96 45</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span class="year"></span> PhysioTeam am Wasserturm</span>
+        <span>www.physiotherapie-seligenstadt.de</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const catBtns = document.querySelectorAll("#therapy-filters .filter-btn");
+    const catalogItems = document.querySelectorAll("#catalog .catalog-item");
+    const countLabel = document.getElementById("therapy-count");
+
+    catBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        catBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        let visible = 0;
+
+        catalogItems.forEach((item) => {
+          const show = cat === "all" || item.dataset.cat === cat;
+          item.style.display = show ? "grid" : "none";
+          if (show) visible += 1;
+        });
+
+        countLabel.textContent = `${visible} ${visible === 1 ? "Therapiemaßnahme" : "Therapiemaßnahmen"}`;
+      });
+    });
+  </script>
+</body>
+</html>
