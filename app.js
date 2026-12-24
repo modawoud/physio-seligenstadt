@@ -83,7 +83,7 @@ document.querySelectorAll(".year").forEach((el) => {
       submitBtn.disabled = false;
     }
   });
-const PRAXIS_EMAIL = "alaa.n.99@outlook.de"; // <- Hier anpassen
+const PRAXIS_EMAIL = "awds99664@gmail.com"; // <- Hier anpassen
 const PRAXIS_NAME  = "PhysioTeam am Wasserturm";
 const PRAXIS_TEL   = "06182 2 96 45";
 
