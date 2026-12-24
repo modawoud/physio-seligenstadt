@@ -51,7 +51,7 @@ document.querySelectorAll(".year").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
-  const SCRIPT_URL = "HIER_DEINE_WEB_APP_URL_EINFUEGEN";
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbym9Ko25U2lR7mUg31VVkhANuyPdQCOZx0SyYuyOgHA9n15W_cXWJdnOk60UIRwo0hnPA/exec";
   const bookingForm = document.getElementById("booking-form");
   const statusEl = document.getElementById("form-status");
   const submitBtn = document.getElementById("submit-btn");
