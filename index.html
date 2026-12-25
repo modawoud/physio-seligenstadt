@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -344,6 +343,39 @@
       color: #9b7a2c;
     }
 
+    /* Partner Banner */
+    .partner-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 2rem 2.25rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .partner-box .eyebrow {
+      color: #9b7a2c;
+      margin-bottom: 0.35rem;
+    }
+
+    .partner-box h2 {
+      font-size: 1.45rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .partner-box p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 56ch;
+      font-size: 0.96rem;
+    }
+
     /* Footer */
     .site-footer {
       background: var(--primary-dark);
@@ -428,6 +460,10 @@
 
       .meta-two {
         grid-template-columns: 1fr;
+      }
+
+      .partner-box {
+        padding: 1.5rem;
       }
     }
   </style>
@@ -520,6 +556,29 @@
           </div>
           <a class="card-link" href="team.html">Zur Seite Team →</a>
         </article>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 0;">
+      <div class="wrap">
+        <div class="partner-box">
+          <div>
+            <span class="eyebrow">Unsere Partnerpraxis</span>
+            <h2>Physioteam am Kurpark</h2>
+            <p>
+              Gemeinsam für Ihre Gesundheit: Besuchen Sie auch unsere Partnerpraxis und entdecken
+              Sie das dortige Therapieangebot.
+            </p>
+          </div>
+          <a
+            class="btn btn-gold"
+            href="https://physioteam.net/physiotherapie.html"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Zur Partnerpraxis →
+          </a>
+        </div>
       </div>
     </section>
   </main>
