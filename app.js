@@ -46,7 +46,7 @@ document.querySelectorAll(".year").forEach((el) => {
   el.textContent = new Date().getFullYear();
 });
 
-const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbym-_d4Fxk7cMP3H7zc7zSVCtdu5BF-ZnCMboptTGi9EIViuB-Htu0CsApY9woDBoRQbw/exec";
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbym9Ko25U2lR7mUg31VVkhANuyPdQCOZx0SyYuyOgHA9n15W_cXWJdnOk60UIRwo0hnPA/exec";
 const bookingForm = document.getElementById("booking-form");
 const statusEl = document.getElementById("form-status");
 const submitBtn = document.getElementById("submit-btn");
