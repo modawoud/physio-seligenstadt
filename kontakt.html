@@ -9,7 +9,9 @@
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
-      <a class="brand" href="index.html"><img src="logo_physiotheam_amWasserturm.png" alt="Logo PhysioTeam am Wasserturm" /></a>
+      <a class="brand" href="index.html">
+        <img src="logo.png" alt="Logo PhysioTeam am Wasserturm" />
+      </a>
       <button class="burger" id="burger" type="button" aria-expanded="false">Menü</button>
       <nav class="nav" id="nav">
         <ul class="nav-links">
@@ -35,60 +37,49 @@
     <section class="section">
       <div class="wrap grid-2" style="align-items:start;">
         <div class="card card-gold-top">
-          <span class="eyebrow">Anfrage</span>
+          <span class="eyebrow">Terminanfrage</span>
           <h2>Termin oder Rezept anfragen</h2>
-          <form class="form-grid" id="inquiry-form">
+          <form class="form-grid" id="booking-form">
             <div class="form-row">
-              <div><label for="name">Name</label><input id="name" type="text" required /></div>
-              <div><label for="phone">Telefon</label><input id="phone" type="tel" required /></div>
+              <div>
+                <label for="name">Name</label>
+                <input id="name" name="name" type="text" required placeholder="Max Mustermann" />
+              </div>
+              <div>
+                <label for="email">E-Mail (für Bestätigung)</label>
+                <input id="email" name="email" type="email" required placeholder="name@beispiel.de" />
+              </div>
             </div>
-            <div><label for="msg">Nachricht</label><textarea id="msg" rows="4"></textarea></div>
-            <label class="check"><input type="checkbox" required /><span>Datenschutzhinweis zur Kenntnis genommen.</span></label>
-            <button class="btn btn-navy" type="submit">Anfrage absenden</button>
-            <p id="form-status" style="margin:0;color:var(--gold-600);font-weight:600;font-size:0.88rem;"></p>
+            <div class="form-row">
+              <div>
+                <label for="phone">Telefon</label>
+                <input id="phone" name="phone" type="tel" required placeholder="06182 ..." />
+              </div>
+              <div>
+                <label for="wunschtermin">Wunschtermin</label>
+                <input id="wunschtermin" name="wunschtermin" type="date" required />
+              </div>
+            </div>
+            <div>
+              <label for="msg">Anliegen / Rezeptart</label>
+              <textarea id="msg" name="message" rows="3" placeholder="Bitte keine Diagnosen angeben – nur z. B. Krankengymnastik, Manuelle Therapie..."></textarea>
+            </div>
+            <label class="check">
+              <input type="checkbox" required />
+              <span>Ich habe die Datenschutzerklärung zur Kenntnis genommen. Die Anfrage ist unverbindlich bis zur Bestätigung durch die Praxis.</span>
+            </label>
+            <button class="btn btn-navy" type="submit" id="submit-btn">Termin unverbindlich anfragen</button>
+            <p id="form-status" style="margin:0;font-weight:600;font-size:0.9rem;"></p>
           </form>
         </div>
-
-
-        <form class="form-grid" id="booking-form">
-  <div class="form-row">
-    <div>
-      <label for="name">Name</label>
-      <input id="name" name="name" type="text" required placeholder="Max Mustermann" />
-    </div>
-    <div>
-      <label for="email">E-Mail (für Bestätigung)</label>
-      <input id="email" name="email" type="email" required placeholder="name@beispiel.de" />
-    </div>
-  </div>
-  <div class="form-row">
-    <div>
-      <label for="phone">Telefon</label>
-      <input id="phone" name="phone" type="tel" required placeholder="06182 ..." />
-    </div>
-    <div>
-      <label for="wunschtermin">Wunschtermin</label>
-      <input id="wunschtermin" name="wunschtermin" type="date" required />
-    </div>
-  </div>
-  <div>
-    <label for="msg">Anliegen / Rezeptart</label>
-    <textarea id="msg" name="message" rows="3" placeholder="Bitte keine Diagnosen angeben – nur z. B. Krankengymnastik, Manuelle Therapie..."></textarea>
-  </div>
-  <label class="check">
-    <input type="checkbox" required />
-    <span>Ich habe die Datenschutzerklärung zur Kenntnis genommen. Die Anfrage ist unverbindlich bis zur Bestätigung durch die Praxis.</span>
-  </label>
-  <button class="btn btn-navy" type="submit" id="submit-btn">Termin unverbindlich anfragen</button>
-  <p id="form-status" style="margin:0;font-weight:600;font-size:0.9rem;"></p>
-</form>
-
-
 
         <div class="panel-dark">
           <span class="eyebrow">Praxis &amp; Karriere</span>
           <h2>Direktkontakt</h2>
-          <p>Tel. <a href="tel:+49618229645" style="color:var(--gold-300);">06182 2 96 45</a> · Fax 06182 82 65 920</p>
+          <p>
+            Tel. <a href="tel:+49618229645" style="color:var(--gold-300);">06182 2 96 45</a><br />
+            Fax 06182 82 65 920
+          </p>
           <p style="margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid rgba(255,255,255,0.16);">
             <strong style="color:var(--gold-300);display:block;margin-bottom:0.35rem;">Stellenangebot</strong>
             Sie möchten unser Team verstärken? Rufen Sie uns gerne an.
@@ -98,14 +89,47 @@
     </section>
   </main>
 
-  
-
   <footer class="site-footer">
     <div class="wrap footer-bottom">
       <span>© <span class="year"></span> PhysioTeam am Wasserturm</span>
       <span>www.physiotherapie-seligenstadt.de</span>
     </div>
   </footer>
+
   <script src="app.js"></script>
+  <script>
+    const SCRIPT_URL = "HIER_DEINE_WEB_APP_URL_EINFUEGEN";
+    const bookingForm = document.getElementById("booking-form");
+    const statusEl = document.getElementById("form-status");
+    const submitBtn = document.getElementById("submit-btn");
+
+    bookingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      statusEl.style.color = "var(--navy-900)";
+      statusEl.textContent = "Anfrage wird gesendet…";
+
+      try {
+        const formData = new FormData(bookingForm);
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          body: new URLSearchParams(formData)
+        });
+        const json = await res.json();
+        if (json.ok) {
+          statusEl.style.color = "#1b7f4c";
+          statusEl.textContent = "Vielen Dank! Ihre Anfrage wurde gesendet. Sie erhalten eine Bestätigung oder Rückmeldung per E-Mail.";
+          bookingForm.reset();
+        } else {
+          throw new Error(json.error || "Fehler");
+        }
+      } catch (err) {
+        statusEl.style.color = "#b02a37";
+        statusEl.textContent = "Senden fehlgeschlagen. Bitte rufen Sie uns kurz unter 06182 2 96 45 an.";
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
 </body>
 </html>
