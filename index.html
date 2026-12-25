@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -66,35 +67,10 @@
       max-width: 100%;
     }
 
+    .container,
     .wrap {
       width: min(var(--container), calc(100% - 2.5rem));
       margin-inline: auto;
-    }
-
-    /* Topbar */
-    .topbar {
-      background: var(--primary-dark);
-      color: rgba(255, 255, 255, 0.84);
-      font-size: 0.84rem;
-      border-bottom: 1px solid rgba(201, 162, 75, 0.25);
-    }
-
-    .topbar-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      min-height: 38px;
-    }
-
-    .topbar a {
-      color: var(--accent-light);
-      font-weight: 600;
-    }
-
-    .topbar a:hover {
-      text-decoration: underline;
     }
 
     /* Header */
@@ -102,7 +78,7 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
@@ -112,16 +88,57 @@
       align-items: center;
       justify-content: space-between;
       min-height: 74px;
-      gap: 1.25rem;
+      gap: 1.5rem;
     }
 
-    .brand img {
-      height: 46px;
-      width: auto;
-      object-fit: contain;
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
     }
 
-    .burger {
+    .brand-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0.35rem;
+    }
+
+    .nav-list a {
+      display: inline-block;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-list a:hover,
+    .nav-list a[aria-current="page"] {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+    }
+
+    .nav-list a[aria-current="page"] {
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .nav-toggle {
       display: none;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -130,41 +147,6 @@
       padding: 0.55rem 0.85rem;
       font-weight: 600;
       cursor: pointer;
-    }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
-    }
-
-    .nav-links {
-      display: flex;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      gap: 0.25rem;
-    }
-
-    .nav-links a {
-      display: inline-block;
-      padding: 0.55rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--muted);
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .nav-links a:hover,
-    .nav-links a.active {
-      background: var(--surface-soft);
-      color: var(--primary-dark);
-    }
-
-    .nav-links a.active {
-      font-weight: 600;
-      box-shadow: inset 0 -2px 0 var(--accent);
     }
 
     .btn {
@@ -424,11 +406,11 @@
     }
 
     @media (max-width: 780px) {
-      .burger {
+      .nav-toggle {
         display: inline-flex;
       }
 
-      .nav {
+      .nav-list {
         display: none;
         position: absolute;
         top: 74px;
@@ -437,16 +419,11 @@
         background: var(--surface);
         border-bottom: 1px solid var(--border);
         flex-direction: column;
-        align-items: stretch;
-        padding: 1rem 1.25rem 1.25rem;
+        padding: 1rem 1.25rem;
       }
 
-      .nav.is-open {
+      .nav-list.is-open {
         display: flex;
-      }
-
-      .nav-links {
-        flex-direction: column;
       }
 
       .meta-two {
@@ -456,28 +433,29 @@
   </style>
 </head>
 <body>
-  <div class="topbar">
-    <div class="wrap topbar-inner">
-      <span>Kortenbacher Weg 2–10 · 63500 Seligenstadt</span>
-      <span>Tel.: <a href="tel:+49618229645">06182 2 96 45</a></span>
-    </div>
-  </div>
-
   <header class="site-header">
-    <div class="wrap header-inner">
+    <div class="container header-inner">
       <a class="brand" href="index.html">
-        <img src="./logo.png" alt="Logo PhysioTeam am Wasserturm" />
+        <span class="brand-name">Physioteam am Kurpark</span>
+        <span class="brand-sub">Individuelle Physiotherapie &amp; Rehabilitation</span>
       </a>
-      <button class="burger" id="burger" type="button" aria-expanded="false">Menü</button>
-      <nav class="nav" id="nav">
-        <ul class="nav-links">
-          <li><a class="active" href="index.html">Start</a></li>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        Menü
+      </button>
+
+      <nav id="main-nav" aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><a href="index.html" aria-current="page">Willkommen</a></li>
           <li><a href="physiotherapie.html">Physiotherapie</a></li>
           <li><a href="praxis.html">Praxis</a></li>
-          <li><a href="team.html">Team</a></li>
-          <li><a href="kontakt.html">Kontakt</a></li>
+          <li><a href="impressum.html">Impressum</a></li>
         </ul>
-        <a class="btn btn-gold" href="kontakt.html">Termin anfragen</a>
       </nav>
     </div>
   </header>
@@ -562,11 +540,10 @@
         <div>
           <h3>Navigation</h3>
           <ul class="footer-links">
-            <li><a href="index.html">Start</a></li>
+            <li><a href="index.html">Willkommen</a></li>
             <li><a href="physiotherapie.html">Physiotherapie</a></li>
             <li><a href="praxis.html">Praxis</a></li>
-            <li><a href="team.html">Team</a></li>
-            <li><a href="kontakt.html">Kontakt</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
           </ul>
         </div>
 
@@ -597,12 +574,12 @@
   </footer>
 
   <script>
-    const burger = document.getElementById("burger");
-    const nav = document.getElementById("nav");
-    burger?.addEventListener("click", () => {
-      const expanded = burger.getAttribute("aria-expanded") === "true";
-      burger.setAttribute("aria-expanded", String(!expanded));
-      nav?.classList.toggle("is-open");
+    const navToggle = document.querySelector(".nav-toggle");
+    const navList = document.querySelector(".nav-list");
+    navToggle?.addEventListener("click", () => {
+      const expanded = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!expanded));
+      navList?.classList.toggle("is-open");
     });
 
     document.querySelectorAll(".year").forEach((el) => {
