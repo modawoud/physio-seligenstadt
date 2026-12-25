@@ -35,44 +35,7 @@
     </section>
 
     <section class="section">
-      <div class="wrap grid-2" style="align-items:start;">
-        <div class="card card-gold-top">
-          <span class="eyebrow">Terminanfrage</span>
-          <h2>Termin oder Rezept anfragen</h2>
-          <form class="form-grid" id="booking-form">
-            <div class="form-row">
-              <div>
-                <label for="name">Name</label>
-                <input id="name" name="name" type="text" required placeholder="Max Mustermann" />
-              </div>
-              <div>
-                <label for="email">E-Mail (für Bestätigung)</label>
-                <input id="email" name="email" type="email" required placeholder="name@beispiel.de" />
-              </div>
-            </div>
-            <div class="form-row">
-              <div>
-                <label for="phone">Telefon</label>
-                <input id="phone" name="phone" type="tel" required placeholder="06182 ..." />
-              </div>
-              <div>
-                <label for="wunschtermin">Wunschtermin</label>
-                <input id="wunschtermin" name="wunschtermin" type="date" required />
-              </div>
-            </div>
-            <div>
-              <label for="msg">Anliegen / Rezeptart</label>
-              <textarea id="msg" name="message" rows="3" placeholder="Bitte keine Diagnosen angeben – nur z. B. Krankengymnastik, Manuelle Therapie..."></textarea>
-            </div>
-            <label class="check">
-              <input type="checkbox" required />
-              <span>Ich habe die Datenschutzerklärung zur Kenntnis genommen. Die Anfrage ist unverbindlich bis zur Bestätigung durch die Praxis.</span>
-            </label>
-            <button class="btn btn-navy" type="submit" id="submit-btn">Termin unverbindlich anfragen</button>
-            <p id="form-status" style="margin:0;font-weight:600;font-size:0.9rem;"></p>
-          </form>
-        </div>
-
+      <div class="wrap">
         <div class="panel-dark">
           <span class="eyebrow">Praxis &amp; Karriere</span>
           <h2>Direktkontakt</h2>
@@ -97,39 +60,5 @@
   </footer>
 
   <script src="app.js"></script>
-  <script>
-    const SCRIPT_URL = "HIER_DEINE_WEB_APP_URL_EINFUEGEN";
-    const bookingForm = document.getElementById("booking-form");
-    const statusEl = document.getElementById("form-status");
-    const submitBtn = document.getElementById("submit-btn");
-
-    bookingForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      submitBtn.disabled = true;
-      statusEl.style.color = "var(--navy-900)";
-      statusEl.textContent = "Anfrage wird gesendet…";
-
-      try {
-        const formData = new FormData(bookingForm);
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          body: new URLSearchParams(formData)
-        });
-        const json = await res.json();
-        if (json.ok) {
-          statusEl.style.color = "#1b7f4c";
-          statusEl.textContent = "Vielen Dank! Ihre Anfrage wurde gesendet. Sie erhalten eine Bestätigung oder Rückmeldung per E-Mail.";
-          bookingForm.reset();
-        } else {
-          throw new Error(json.error || "Fehler");
-        }
-      } catch (err) {
-        statusEl.style.color = "#b02a37";
-        statusEl.textContent = "Senden fehlgeschlagen. Bitte rufen Sie uns kurz unter 06182 2 96 45 an.";
-      } finally {
-        submitBtn.disabled = false;
-      }
-    });
-  </script>
 </body>
 </html>
