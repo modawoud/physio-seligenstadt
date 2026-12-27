@@ -3,29 +3,394 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Praxis | PhysioTeam am Wasserturm – Seligenstadt</title>
+  <title>Praxis | PhysioTeam am Wasserturm</title>
   <meta
     name="description"
     content="Einblicke in unsere renovierte Physiotherapie-Praxis am Wasserturm in Seligenstadt: Empfang, Behandlungsräume und Therapiebereiche."
   />
-  <meta name="theme-color" content="#0c2144" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <!-- CSS Datei einbinden -->
-  <link rel="stylesheet" href="./styles.css">
-  
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eaf0f8;
+      --ink: #0e1f3d;
+      --muted: #4b5d7a;
+      --primary: #143366;
+      --primary-dark: #0c2144;
+      --accent: #c9a24b;
+      --accent-light: #f3e4be;
+      --border: #d8e0ec;
+      --radius: 14px;
+      --shadow-sm: 0 2px 10px rgba(14, 31, 61, 0.06);
+      --shadow-md: 0 14px 34px rgba(14, 31, 61, 0.14);
+      --container: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      line-height: 1.2;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container,
+    .wrap {
+      width: min(var(--container), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0.35rem;
+    }
+
+    .nav-list a {
+      display: inline-block;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-list a:hover,
+    .nav-list a[aria-current="page"] {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+    }
+
+    .nav-list a[aria-current="page"] {
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .nav-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary-dark);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.78rem 1.3rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: var(--primary-dark);
+    }
+
+    .btn-gold:hover {
+      background: #d8b25d;
+      transform: translateY(-1px);
+    }
+
+    /* Hero Sub */
+    .hero-sub {
+      padding: 4rem 0 3.25rem;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(201, 162, 75, 0.2), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(20, 51, 102, 0.3), transparent 48%),
+        linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub h1 {
+      font-size: clamp(2rem, 3.8vw, 2.8rem);
+      color: #ffffff;
+    }
+
+    .hero-sub p {
+      margin: 0.9rem 0 0;
+      max-width: 60ch;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.03rem;
+    }
+
+    .hero-sub code {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 0.12rem 0.42rem;
+      border-radius: 6px;
+      font-size: 0.9em;
+    }
+
+    /* Gallery */
+    .section {
+      padding: 4rem 0;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-tile {
+      padding: 0;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      background: var(--surface);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .gallery-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .gallery-tile img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      background: var(--surface-soft);
+    }
+
+    .gallery-tile span {
+      display: block;
+      padding: 1rem 1.25rem;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--primary-dark);
+    }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(12, 33, 68, 0.88);
+      backdrop-filter: blur(6px);
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      background: var(--surface);
+      border: 2px solid var(--accent);
+      border-radius: 16px;
+      max-width: 900px;
+      width: 100%;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: var(--bg);
+    }
+
+    .lightbox-box p {
+      margin: 0.9rem 0 1rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.86);
+      border-top: 3px solid var(--accent);
+      padding: 3rem 0 1.75rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.2fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-logo img {
+      height: 44px;
+      width: auto;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-grid h3 {
+      margin: 0 0 0.75rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.94rem;
+    }
+
+    .footer-grid a:hover {
+      color: var(--accent-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.25rem;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    @media (max-width: 960px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-list {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 1rem 1.25rem;
+      }
+
+      .nav-list.is-open {
+        display: flex;
+      }
+
+      .grid-4 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-
-    <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="./index.html">
-        <img class="brand-logo" src="./img/logo.png" alt="Logo PhysioTeam am Wasserturm" />
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Physioteam am Kurpark</span>
+        <span class="brand-sub">Individuelle Physiotherapie &amp; Rehabilitation</span>
       </a>
 
       <button
@@ -39,76 +404,46 @@
 
       <nav id="main-nav" aria-label="Hauptnavigation">
         <ul class="nav-list">
-          <li><a href="./index.html" aria-current="page">Willkommen</a></li>
+          <li><a href="index.html">Willkommen</a></li>
           <li><a href="physiotherapie.html">Physiotherapie</a></li>
-          <li><a href="praxis.html">Praxis</a></li>
-          <li><a href="team.html">Team</a></li>
+          <li><a href="praxis.html" aria-current="page">Praxis</a></li>
           <li><a href="impressum.html">Impressum</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-
-  <main id="main-content">
+  <main>
     <section class="hero-sub">
       <div class="wrap">
-        <span class="eyebrow">Einblicke · Kortenbacher Weg 2–10</span>
+        <span class="eyebrow">Einblicke</span>
         <h1>Unsere Praxis</h1>
         <p>
-          Helle, renovierte Behandlungsräume in ruhiger Atmosphäre – klicken Sie auf ein Foto
-          für die Großansicht.
+          Klicken Sie auf ein Foto zur Großansicht. Legen Sie Ihre Praxisfotos als
+          <code>praxis-1.jpg</code> bis <code>praxis-4.jpg</code> im selben Ordner ab.
         </p>
       </div>
     </section>
 
     <section class="section">
       <div class="wrap">
-        <div class="section-head">
-          <span class="eyebrow eyebrow--ink">Rundgang</span>
-          <h2>Räume &amp; Therapiebereiche</h2>
-          <p>Von der persönlichen Anmeldung bis zum modernen Übungsbereich.</p>
-        </div>
-
         <div class="grid-4">
           <button class="gallery-tile" type="button" data-img="praxis-1.jpg" data-caption="Empfang &amp; Anmeldung">
-            <img src="praxis-1.jpg" alt="Empfang und Anmeldung" loading="lazy" onerror="this.style.opacity='0.2'" />
+            <img src="praxis-1.jpg" alt="Empfang und Anmeldung" onerror="this.style.opacity='0.2'" />
             <span>Empfang &amp; Anmeldung</span>
           </button>
           <button class="gallery-tile" type="button" data-img="praxis-2.jpg" data-caption="Behandlungsraum 1">
-            <img src="praxis-2.jpg" alt="Behandlungsraum 1" loading="lazy" onerror="this.style.opacity='0.2'" />
+            <img src="praxis-2.jpg" alt="Behandlungsraum 1" onerror="this.style.opacity='0.2'" />
             <span>Behandlungsraum 1</span>
           </button>
           <button class="gallery-tile" type="button" data-img="praxis-3.jpg" data-caption="Schlingentisch &amp; Therapiebereich">
-            <img src="praxis-3.jpg" alt="Therapiebereich" loading="lazy" onerror="this.style.opacity='0.2'" />
+            <img src="praxis-3.jpg" alt="Therapiebereich" onerror="this.style.opacity='0.2'" />
             <span>Therapiebereich</span>
           </button>
           <button class="gallery-tile" type="button" data-img="praxis-4.jpg" data-caption="Übungsbereich">
-            <img src="praxis-4.jpg" alt="Übungsbereich" loading="lazy" onerror="this.style.opacity='0.2'" />
+            <img src="praxis-4.jpg" alt="Übungsbereich" onerror="this.style.opacity='0.2'" />
             <span>Übungsbereich</span>
           </button>
-        </div>
-
-        <div class="info-box">
-          <div>
-            <span class="eyebrow eyebrow--ink">Termin &amp; Beratung</span>
-            <h2>Möchten Sie einen Termin vereinbaren?</h2>
-            <p>Rufen Sie uns direkt an oder schreiben Sie uns bequem per WhatsApp.</p>
-          </div>
-          <div class="cta-actions">
-            <a class="btn btn-gold" href="tel:+49618229645">06182 2 96 45</a>
-            <a
-              class="btn btn-whatsapp"
-              href="https://wa.me/49618229645"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
-              </svg>
-              WhatsApp schreiben
-            </a>
-          </div>
         </div>
       </div>
     </section>
@@ -118,11 +453,7 @@
     <div class="lightbox-box">
       <img id="lightbox-img" src="" alt="" />
       <p id="lightbox-caption"></p>
-      <div class="lightbox-actions">
-        <button class="btn btn-outline" id="lightbox-prev" type="button">← Zurück</button>
-        <button class="btn btn-gold" id="lightbox-close" type="button">Schließen</button>
-        <button class="btn btn-outline" id="lightbox-next" type="button">Weiter →</button>
-      </div>
+      <button class="btn btn-gold" id="lightbox-close" type="button">Schließen</button>
     </div>
   </div>
 
@@ -132,7 +463,7 @@
         <div>
           <div class="footer-logo"><img src="./logo.png" alt="Logo PhysioTeam am Wasserturm" /></div>
           <h3>Über uns</h3>
-          <p class="footer-lead">
+          <p style="margin:0;max-width:38ch;font-size:0.94rem;">
             Praxis für Physiotherapie – Hasem Nazzal M.Sc.PT · Seligenstadt. Umfangreiche
             physiotherapeutische Leistungen auf Grundlage von Heilmittelverordnungen (Rezept)
             aller gesetzlichen und privaten Krankenversicherungen.
@@ -140,23 +471,24 @@
         </div>
 
         <div>
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Willkommen</a></li>
+            <li><a href="physiotherapie.html">Physiotherapie</a></li>
+            <li><a href="praxis.html">Praxis</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
+          </ul>
+        </div>
+
+        <div>
           <h3>Direktkontakt</h3>
-          <p class="footer-note">
-            Für eine schnelle und persönliche Beratung empfehlen wir den telefonischen Kontakt oder WhatsApp:
+          <p style="margin:0 0 0.75rem;font-size:0.92rem;color:rgba(255,255,255,0.78);">
+            Für eine schnelle und persönliche Beratung empfehlen wir den telefonischen Kontakt:
           </p>
           <ul class="footer-links">
-            <li><a class="footer-phone" href="tel:+49618229645">06182 2 96 45</a></li>
             <li>
-              <a
-                class="footer-wa"
-                href="https://wa.me/49618229645"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
-                </svg>
-                WhatsApp schreiben
+              <a href="tel:+49618229645" style="color:var(--accent-light);font-weight:600;">
+                06182 2 96 45
               </a>
             </li>
             <li>Kortenbacher Weg 2–10 · 63500 Seligenstadt</li>
@@ -168,11 +500,13 @@
 
       <div class="footer-bottom">
         <span>© <span class="year"></span> PhysioTeam am Wasserturm</span>
+        <span>www.physiotherapie-seligenstadt.de</span>
       </div>
     </div>
   </footer>
 
   <script>
+    // Mobiles Menü
     const navToggle = document.querySelector(".nav-toggle");
     const navList = document.querySelector(".nav-list");
     navToggle?.addEventListener("click", () => {
@@ -181,46 +515,37 @@
       navList?.classList.toggle("is-open");
     });
 
-    const tiles = Array.from(document.querySelectorAll(".gallery-tile"));
+    // Lightbox
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = document.getElementById("lightbox-img");
     const lightboxCaption = document.getElementById("lightbox-caption");
     const lightboxClose = document.getElementById("lightbox-close");
-    const lightboxPrev = document.getElementById("lightbox-prev");
-    const lightboxNext = document.getElementById("lightbox-next");
-    let currentIndex = 0;
 
-    function showSlide(index) {
-      currentIndex = (index + tiles.length) % tiles.length;
-      const tile = tiles[currentIndex];
-      lightboxImg.src = tile.dataset.img;
-      lightboxImg.alt = tile.dataset.caption;
-      lightboxCaption.textContent = tile.dataset.caption;
-      lightbox.classList.add("is-open");
-    }
-
-    tiles.forEach((tile, idx) => {
-      tile.addEventListener("click", () => showSlide(idx));
+    document.querySelectorAll(".gallery-tile").forEach((tile) => {
+      tile.addEventListener("click", () => {
+        lightboxImg.src = tile.dataset.img;
+        lightboxImg.alt = tile.dataset.caption;
+        lightboxCaption.textContent = tile.dataset.caption;
+        lightbox.classList.add("is-open");
+      });
     });
 
-    lightboxPrev?.addEventListener("click", () => showSlide(currentIndex - 1));
-    lightboxNext?.addEventListener("click", () => showSlide(currentIndex + 1));
-    lightboxClose?.addEventListener("click", () => lightbox.classList.remove("is-open"));
+    lightboxClose?.addEventListener("click", () => {
+      lightbox.classList.remove("is-open");
+    });
+
     lightbox?.addEventListener("click", (e) => {
       if (e.target === lightbox) lightbox.classList.remove("is-open");
     });
 
     document.addEventListener("keydown", (e) => {
-      if (!lightbox?.classList.contains("is-open")) return;
-      if (e.key === "Escape") lightbox.classList.remove("is-open");
-      if (e.key === "ArrowLeft") showSlide(currentIndex - 1);
-      if (e.key === "ArrowRight") showSlide(currentIndex + 1);
+      if (e.key === "Escape") lightbox?.classList.remove("is-open");
     });
 
     document.querySelectorAll(".year").forEach((el) => {
       el.textContent = String(new Date().getFullYear());
     });
   </script>
-  <script src="../js/app.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>

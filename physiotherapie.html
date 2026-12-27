@@ -3,12 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Physiotherapie &amp; Leistungen | PhysioTeam am Wasserturm</title>
+  <title>Physiotherapie &amp; Leistungen | Physioteam am Kurpark</title>
   <meta
     name="description"
     content="Umfangreiche physiotherapeutische Leistungen auf Grundlage von Heilmittelverordnungen (Rezept) aller gesetzlichen und privaten Krankenversicherungen."
   />
-  <meta name="theme-color" content="#0c2144" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -16,606 +15,496 @@
     rel="stylesheet"
   />
   <style>
-    /* ==========================================================================
-   PhysioTeam am Wasserturm – Separates Stylesheet für physiotherapie.html
-   Speichern unter: css/physiotherapie.css
-   ========================================================================== */
-
-:root {
-  --bg: #f5f7fb;
-  --surface: #ffffff;
-  --surface-soft: #eaf0f8;
-  --ink: #0e1f3d;
-  --muted: #4b5d7a;
-  --primary: #143366;
-  --primary-dark: #0c2144;
-  --accent: #c9a24b;
-  --accent-hover: #d8b25d;
-  --accent-light: #f3e4be;
-  --accent-ink: #8f6e24;
-  --whatsapp: #25d366;
-  --border: #d8e0ec;
-  --radius: 14px;
-  --shadow-sm: 0 2px 10px rgba(14, 31, 61, 0.06);
-  --shadow-md: 0 14px 34px rgba(14, 31, 61, 0.14);
-  --container: 1160px;
-}
-
-*, *::before, *::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
-  color: var(--ink);
-  background: var(--bg);
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-h1, h2, h3, h4 {
-  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
-  line-height: 1.2;
-  margin: 0;
-  letter-spacing: -0.02em;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-a:focus-visible,
-button:focus-visible,
-input:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 8px;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  background: var(--accent);
-  color: var(--primary-dark);
-  font-weight: 700;
-  padding: 0.7rem 1.1rem;
-  z-index: 200;
-}
-
-.skip-link:focus {
-  left: 1rem;
-  top: 1rem;
-}
-
-.wrap,
-.container {
-  width: min(var(--container), calc(100% - 2.5rem));
-  margin-inline: auto;
-}
-
-/* Header */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--border);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 74px;
-  gap: 1.5rem;
-}
-
-.brand {
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.brand-logo {
-  height: 46px;
-  width: auto;
-}
-
-.nav-list {
-  display: flex;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  gap: 0.35rem;
-}
-
-.nav-list a {
-  display: inline-block;
-  padding: 0.55rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.92rem;
-  font-weight: 500;
-  color: var(--muted);
-  transition: background 0.2s, color 0.2s;
-}
-
-.nav-list a:hover,
-.nav-list a[aria-current="page"] {
-  background: var(--surface-soft);
-  color: var(--primary-dark);
-}
-
-.nav-list a[aria-current="page"] {
-  font-weight: 600;
-  box-shadow: inset 0 -2px 0 var(--accent);
-}
-
-.nav-toggle {
-  display: none;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--primary-dark);
-  border-radius: 10px;
-  padding: 0.55rem 0.85rem;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-/* Buttons */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 0.82rem 1.35rem;
-  border-radius: 10px;
-  font-weight: 600;
-  font-size: 0.94rem;
-  border: none;
-  cursor: pointer;
-  transition: transform 0.15s, background 0.2s, border-color 0.2s, color 0.2s;
-}
-
-.btn-primary {
-  background: var(--accent);
-  color: var(--primary-dark);
-}
-
-.btn-primary:hover {
-  background: var(--accent-hover);
-  transform: translateY(-1px);
-}
-
-.btn-ghost {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.36);
-  color: #ffffff;
-}
-
-.btn-ghost:hover {
-  border-color: var(--accent);
-  color: var(--accent-light);
-  transform: translateY(-1px);
-}
-
-.btn-whatsapp {
-  background: #ffffff;
-  color: var(--primary-dark);
-  border: 1px solid var(--accent);
-}
-
-.btn-whatsapp:hover {
-  background: var(--surface-soft);
-  transform: translateY(-1px);
-}
-
-.wa-icon {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  fill: var(--whatsapp);
-}
-
-/* Hero */
-.hero {
-  padding: 4.25rem 0 3.75rem;
-  background:
-    radial-gradient(circle at 86% 18%, rgba(201, 162, 75, 0.22), transparent 44%),
-    radial-gradient(circle at 12% 88%, rgba(20, 51, 102, 0.35), transparent 48%),
-    linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-  color: #ffffff;
-  border-bottom: 3px solid var(--accent);
-}
-
-.eyebrow {
-  display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--accent);
-  margin-bottom: 0.75rem;
-}
-
-.eyebrow--ink {
-  color: var(--accent-ink);
-}
-
-.hero h1 {
-  font-size: clamp(2.05rem, 4vw, 3.1rem);
-  color: #ffffff;
-  max-width: 22ch;
-}
-
-.hero p {
-  margin: 1rem 0 1.75rem;
-  max-width: 62ch;
-  color: rgba(255, 255, 255, 0.88);
-  font-size: 1.05rem;
-}
-
-.hero-actions,
-.cta-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.8rem;
-}
-
-/* Sections */
-main section {
-  padding: 3.75rem 0;
-}
-
-.section-head {
-  margin-bottom: 1.85rem;
-  max-width: 64ch;
-}
-
-.section-head h2 {
-  font-size: clamp(1.55rem, 2.8vw, 2.1rem);
-  color: var(--primary-dark);
-}
-
-.section-head p {
-  margin: 0.5rem 0 0;
-  color: var(--muted);
-}
-
-/* Overview Panels */
-.overview-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.35rem;
-}
-
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 1.65rem 1.8rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.panel h3 {
-  font-size: 1.2rem;
-  color: var(--primary-dark);
-  margin-bottom: 0.85rem;
-}
-
-.check-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.55rem;
-}
-
-.check-list li {
-  position: relative;
-  padding-left: 1.4rem;
-  color: var(--ink);
-  font-size: 0.94rem;
-}
-
-.check-list li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--accent-ink);
-  font-weight: 700;
-}
-
-/* Filter & Search Controls */
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.6rem;
-}
-
-.filter-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.filter-btn {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--muted);
-  padding: 0.55rem 1rem;
-  border-radius: 999px;
-  font-size: 0.88rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.filter-btn:hover {
-  border-color: var(--primary);
-  color: var(--primary-dark);
-}
-
-.filter-btn.is-active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #ffffff;
-}
-
-.search-box {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  flex-wrap: wrap;
-}
-
-.search-input {
-  min-width: 260px;
-  padding: 0.62rem 0.95rem;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  font: inherit;
-  font-size: 0.92rem;
-}
-
-.result-count {
-  font-size: 0.88rem;
-  font-weight: 600;
-  color: var(--muted);
-}
-
-/* Therapy Cards */
-.therapy-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.therapy-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  box-shadow: var(--shadow-sm);
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-}
-
-.therapy-card:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
-  border-color: var(--accent);
-}
-
-.tag {
-  align-self: flex-start;
-  font-size: 0.73rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--primary-dark);
-  background: var(--accent-light);
-  padding: 0.28rem 0.65rem;
-  border-radius: 999px;
-}
-
-.therapy-card h3 {
-  font-size: 1.15rem;
-  color: var(--primary-dark);
-}
-
-.therapy-card p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.93rem;
-}
-
-.empty-state {
-  grid-column: 1 / -1;
-  background: var(--surface);
-  border: 1px dashed var(--border);
-  border-radius: var(--radius);
-  padding: 2rem;
-  text-align: center;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-/* CTA Box */
-.cta-box {
-  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
-  color: #ffffff;
-  border: 1px solid rgba(201, 162, 75, 0.45);
-  border-radius: 18px;
-  padding: 2.25rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-  box-shadow: var(--shadow-md);
-}
-
-.cta-box h2 {
-  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
-  color: #ffffff;
-}
-
-.cta-box p {
-  margin: 0.45rem 0 0;
-  color: rgba(255, 255, 255, 0.86);
-  max-width: 54ch;
-}
-
-/* Footer */
-.site-footer {
-  background: var(--primary-dark);
-  color: rgba(255, 255, 255, 0.88);
-  border-top: 3px solid var(--accent);
-  padding: 3rem 0 1.75rem;
-}
-
-.footer-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 2.25rem;
-  padding-bottom: 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.footer-grid h4 {
-  margin: 0 0 0.75rem;
-  font-size: 0.86rem;
-  text-transform: uppercase;
-  letter-spacing: 0.07em;
-  color: var(--accent);
-}
-
-.footer-note {
-  margin: 0 0 0.75rem;
-  font-size: 0.93rem;
-  color: rgba(255, 255, 255, 0.8);
-  max-width: 44ch;
-}
-
-.footer-links {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.45rem;
-  font-size: 0.94rem;
-}
-
-.footer-phone,
-.footer-wa {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  color: var(--accent-light);
-  font-weight: 600;
-}
-
-.footer-grid a:hover {
-  color: var(--accent-light);
-}
-
-.footer-bottom {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 1rem;
-  padding-top: 1.25rem;
-  font-size: 0.86rem;
-  color: rgba(255, 255, 255, 0.7);
-}
-
-@media (max-width: 980px) {
-  .overview-grid,
-  .therapy-grid,
-  .footer-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 780px) {
-  .nav-toggle {
-    display: inline-flex;
-  }
-
-  .nav-list {
-    display: none;
-    position: absolute;
-    top: 74px;
-    left: 0;
-    right: 0;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    box-shadow: var(--shadow-sm);
-    flex-direction: column;
-    padding: 1rem 1.25rem;
-  }
-
-  .nav-list.is-open {
-    display: flex;
-  }
-}
-
-@media (max-width: 600px) {
-  .wrap,
-  .container {
-    width: min(var(--container), calc(100% - 1.5rem));
-  }
-
-  .brand-logo {
-    height: 40px;
-  }
-
-  .search-input {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .hero-actions .btn,
-  .cta-actions .btn {
-    width: 100%;
-  }
-}
-
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eaf0f8;
+      --ink: #0e1f3d;
+      --muted: #4b5d7a;
+      --primary: #143366;
+      --primary-dark: #0c2144;
+      --accent: #c9a24b;
+      --accent-light: #f3e4be;
+      --border: #d8e0ec;
+      --radius: 14px;
+      --shadow-sm: 0 2px 10px rgba(14, 31, 61, 0.06);
+      --shadow-md: 0 12px 30px rgba(14, 31, 61, 0.12);
+      --container: 1160px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      line-height: 1.2;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(var(--container), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0.35rem;
+    }
+
+    .nav-list a {
+      display: inline-block;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-list a:hover,
+    .nav-list a[aria-current="page"] {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+    }
+
+    .nav-list a[aria-current="page"] {
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .nav-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary-dark);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.75rem;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(201, 162, 75, 0.2), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(20, 51, 102, 0.28), transparent 46%),
+        linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.85rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.1rem);
+      max-width: 18ch;
+      color: #ffffff;
+    }
+
+    .hero p {
+      margin: 1.1rem 0 1.75rem;
+      max-width: 62ch;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: 1.06rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.82rem 1.35rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: transform 0.15s, background 0.2s, border-color 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--primary-dark);
+    }
+
+    .btn-primary:hover {
+      background: #d8b25d;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent-light);
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-head .eyebrow {
+      color: #9b7a2c;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+      color: var(--primary-dark);
+    }
+
+    .section-head p {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      max-width: 58ch;
+    }
+
+    /* Overview Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .panel h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.9rem;
+      color: var(--primary-dark);
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .check-list li {
+      position: relative;
+      padding-left: 1.5rem;
+      color: var(--ink);
+      font-size: 0.96rem;
+    }
+
+    .check-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .filter-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    /* Therapies Grid */
+    .therapy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .therapy-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+    }
+
+    .therapy-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--accent);
+    }
+
+    .therapy-card[hidden] {
+      display: none;
+    }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--primary-dark);
+      background: var(--accent-light);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .therapy-card h3 {
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+    }
+
+    .therapy-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    /* CTA Banner */
+    .cta-box {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      border: 1px solid rgba(201, 162, 75, 0.4);
+      border-radius: 18px;
+      padding: 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cta-box p {
+      margin: 0.5rem 0 0;
+      color: rgba(255, 255, 255, 0.84);
+      max-width: 56ch;
+    }
+
+    .cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--primary-dark);
+    }
+
+    .btn-accent:hover {
+      background: #d8b25d;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.86);
+      border-top: 3px solid var(--accent);
+      padding: 3rem 0 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-grid h4 {
+      margin: 0 0 0.75rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.94rem;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.25rem;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    @media (max-width: 960px) {
+      .therapy-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .overview-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-list {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 1rem 1.25rem;
+      }
+
+      .nav-list.is-open {
+        display: flex;
+      }
+
+      .therapy-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-box {
+        padding: 1.75rem;
+      }
+    }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-
-    <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="../index.html">
-        <img class="brand-logo" src="../img/logo.png" alt="Logo PhysioTeam am Wasserturm" />
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Physioteam am Kurpark</span>
+        <span class="brand-sub">Individuelle Physiotherapie &amp; Rehabilitation</span>
       </a>
 
       <button
@@ -629,20 +518,19 @@ main section {
 
       <nav id="main-nav" aria-label="Hauptnavigation">
         <ul class="nav-list">
-          <li><a href="./index.html" aria-current="page">Willkommen</a></li>
-          <li><a href="physiotherapie.html">Physiotherapie</a></li>
+          <li><a href="index.html">Willkommen</a></li>
+          <li><a href="physiotherapie.html" aria-current="page">Physiotherapie</a></li>
           <li><a href="praxis.html">Praxis</a></li>
-          <li><a href="team.html">Team</a></li>
+         
           <li><a href="impressum.html">Impressum</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
-
-  <main id="main-content">
+  <main>
     <section class="hero">
-      <div class="wrap">
+      <div class="container">
         <span class="eyebrow">Heilmittelverordnung · Gesetzlich &amp; Privat</span>
         <h1>Physiotherapie für Bewegung, Schmerzfreiheit &amp; Alltag</h1>
         <p>
@@ -651,27 +539,16 @@ main section {
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#leistungen">Leistungen entdecken</a>
-          <a class="btn btn-ghost" href="tel:+49618229645">Jetzt anrufen</a>
-          <a
-            class="btn btn-whatsapp"
-            href="https://wa.me/49618229645"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
-            </svg>
-            WhatsApp schreiben
-          </a>
+       
         </div>
       </div>
     </section>
 
     <section aria-labelledby="ueberblick-heading">
-      <div class="wrap">
+      <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow eyebrow--ink">Orientierung</span>
+            <span class="eyebrow">Orientierung</span>
             <h2 id="ueberblick-heading">Worum geht es bei Physiotherapie?</h2>
             <p>
               Ziel ist es, Funktionsstörungen vorzubeugen oder zu beseitigen, die natürliche
@@ -709,156 +586,174 @@ main section {
     </section>
 
     <section id="leistungen" aria-labelledby="leistungen-heading">
-      <div class="wrap">
+      <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow eyebrow--ink">Therapieformen</span>
+            <span class="eyebrow">Therapieformen</span>
             <h2 id="leistungen-heading">Unsere Leistungen im Überblick</h2>
-            <p>Filtern Sie nach Fachbereich oder suchen Sie gezielt nach Ihrer Verordnung.</p>
+            <p>Filtern Sie nach Fachbereich, um die passende Behandlung für Ihr Rezept zu finden.</p>
           </div>
         </div>
 
-        <div class="controls">
-          <div class="filter-bar" role="group" aria-label="Leistungen filtern">
-            <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">Alle (15)</button>
-            <button class="filter-btn" type="button" data-filter="bewegung" aria-pressed="false">Bewegung &amp; Training</button>
-            <button class="filter-btn" type="button" data-filter="manuell" aria-pressed="false">Manuell &amp; Weichteile</button>
-            <button class="filter-btn" type="button" data-filter="physikalisch" aria-pressed="false">Physikalisch &amp; Wärme/Kälte</button>
-          </div>
-
-          <div class="search-box">
-            <label for="therapy-search" class="skip-link">Leistung suchen</label>
-            <input
-              id="therapy-search"
-              class="search-input"
-              type="search"
-              placeholder="Leistung suchen (z. B. CMD, Lymphdrainage)…"
-            />
-            <span id="result-count" class="result-count" aria-live="polite">15 Leistungen</span>
-          </div>
+        <div class="filter-bar" role="tablist" aria-label="Leistungen filtern">
+          <button class="filter-btn is-active" type="button" data-filter="all">Alle (15)</button>
+          <button class="filter-btn" type="button" data-filter="bewegung">Bewegung &amp; Training</button>
+          <button class="filter-btn" type="button" data-filter="manuell">Manuell &amp; Weichteile</button>
+          <button class="filter-btn" type="button" data-filter="physikalisch">Physikalisch &amp; Wärme/Kälte</button>
         </div>
 
         <div class="therapy-grid">
           <article class="therapy-card" data-category="bewegung">
             <span class="tag">Bewegung &amp; Training</span>
             <h3>Gerätegestützte Krankengymnastik (KGG)</h3>
-            <p>Aktive Therapie an medizinischen Trainingsgeräten und Zugapparaten für Kraft, Ausdauer, Beweglichkeit und Koordination – in Reha und Prävention.</p>
+            <p>
+              Aktive Therapie an medizinischen Trainingsgeräten und Zugapparaten für Kraft,
+              Ausdauer, Beweglichkeit und Koordination – in Reha und Prävention.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="bewegung">
             <span class="tag">Bewegung &amp; Training</span>
             <h3>Krankengymnastik</h3>
-            <p>Passive und aktive Therapieformen zur Verbesserung und Optimierung der Bewegungs- und Funktionsfähigkeit in fast allen medizinischen Fachbereichen.</p>
+            <p>
+              Passive und aktive Therapieformen zur Verbesserung und Optimierung der
+              Bewegungs- und Funktionsfähigkeit in fast allen medizinischen Fachbereichen.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="manuell">
             <span class="tag">Manuell &amp; Weichteile</span>
             <h3>Manuelle Therapie</h3>
-            <p>Untersuchung und Behandlung von Funktionsstörungen des Bewegungsapparates durch gezielte passive Techniken und aktive Übungen.</p>
+            <p>
+              Untersuchung und Behandlung von Funktionsstörungen des Bewegungsapparates durch
+              gezielte passive Techniken und aktive Übungen.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="manuell">
             <span class="tag">Manuell &amp; Weichteile</span>
             <h3>Dysfunktion des Kiefergelenks (CMD)</h3>
-            <p>Interdisziplinäre Therapie in Zusammenarbeit mit (Zahn-)Ärzten bei Beschwerden im Kiefergelenk sowie begleitenden Nacken-, Zahn- oder Kopfschmerzen.</p>
+            <p>
+              Interdisziplinäre Therapie in Zusammenarbeit mit (Zahn-)Ärzten bei Beschwerden im
+              Kiefergelenk sowie begleitenden Nacken-, Zahn- oder Kopfschmerzen.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="manuell">
             <span class="tag">Manuell &amp; Weichteile</span>
             <h3>Bindegewebsmassage</h3>
-            <p>Spezielle Massageform mit Wirkung auf Haut, Unterhautgewebe und über Reflexbögen auch regulierend auf innere Organe.</p>
+            <p>
+              Spezielle Massageform mit Wirkung auf Haut, Unterhautgewebe und über Reflexbögen
+              auch regulierend auf innere Organe.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="manuell">
             <span class="tag">Manuell &amp; Weichteile</span>
             <h3>Triggerpunktbehandlung</h3>
-            <p>Gezielte Behandlung schmerzhafter Triggerpunkte, des Bindegewebes und der Faszien bei akuten oder chronischen Überlastungsbeschwerden.</p>
+            <p>
+              Gezielte Behandlung schmerzhafter Triggerpunkte, des Bindegewebes und der Faszien
+              bei akuten oder chronischen Überlastungsbeschwerden.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="manuell">
             <span class="tag">Manuell &amp; Weichteile</span>
             <h3>Parietale / Strukturelle Osteopathie</h3>
-            <p>Untersuchung und Behandlung von Knochen, Bändern, Gelenken und Muskeln zur Wiederherstellung struktureller Balance.</p>
+            <p>
+              Untersuchung und Behandlung von Knochen, Bändern, Gelenken und Muskeln zur
+              Wiederherstellung struktureller Balance.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="bewegung">
             <span class="tag">Bewegung &amp; Training</span>
             <h3>Sportphysiotherapie</h3>
-            <p>Betreuung im Freizeit-, Leistungs- und Hochleistungssport: Rehabilitation, Verletzungsprävention und regenerative Maßnahmen.</p>
+            <p>
+              Betreuung im Freizeit-, Leistungs- und Hochleistungssport: Rehabilitation,
+              Verletzungsprävention und regenerative Maßnahmen.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="manuell">
             <span class="tag">Manuell &amp; Weichteile</span>
             <h3>Kinesiotape</h3>
-            <p>Elastisches, textiles Tape mit Polyacrylatkleber, das über unterschiedliche Anlagetechniken Muskel- und Gelenkfunktionen unterstützt.</p>
+            <p>
+              Elastisches, textiles Tape mit Polyacrylatkleber, das über unterschiedliche
+              Anlagetechniken Muskel- und Gelenkfunktionen unterstützt.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="physikalisch">
             <span class="tag">Physikalisch &amp; Wärme/Kälte</span>
             <h3>Elektrotherapie</h3>
-            <p>Gezielte elektrische Impulse zur Schmerzlinderung, Beeinflussung von Missempfindungen sowie zur Kräftigung geschwächter Muskulatur.</p>
+            <p>
+              Gezielte elektrische Impulse zur Schmerzlinderung, Beeinflussung von
+              Missempfindungen sowie zur Kräftigung geschwächter Muskulatur.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="physikalisch">
             <span class="tag">Physikalisch &amp; Wärme/Kälte</span>
             <h3>Ultraschalltherapie</h3>
-            <p>Tiefenwirksame Wärmetherapie: Schallwellen durchdringen Gewebe und erzeugen an Knochengrenzen therapeutisch nutzbare Wärme.</p>
+            <p>
+              Tiefenwirksame Wärmetherapie: Schallwellen durchdringen Gewebe und erzeugen an
+              Knochengrenzen therapeutisch nutzbare Wärme.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="manuell">
             <span class="tag">Manuell &amp; Weichteile</span>
             <h3>Manuelle Lymphdrainage (ML / MLD)</h3>
-            <p>Teil der Komplexen Entstauungstherapie (KPE), besonders nach chirurgischen oder orthopädischen Eingriffen sowie bei Lymphgefäßerkrankungen.</p>
+            <p>
+              Teil der Komplexen Entstauungstherapie (KPE), besonders nach chirurgischen oder
+              orthopädischen Eingriffen sowie bei Lymphgefäßerkrankungen.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="physikalisch">
             <span class="tag">Physikalisch &amp; Wärme/Kälte</span>
             <h3>Schlingentisch</h3>
-            <p>Entlastung und schonende Mobilisation schmerzhafter oder eingeschränkter Gliedmaßen mithilfe von Aufhängungen und Zügen.</p>
+            <p>
+              Entlastung und schonende Mobilisation schmerzhafter oder eingeschränkter
+              Gliedmaßen mithilfe von Aufhängungen und Zügen.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="physikalisch">
             <span class="tag">Physikalisch &amp; Wärme/Kälte</span>
             <h3>Heißluft, Warmpackung (Fango) &amp; Kryotherapie</h3>
-            <p>Rotlicht-Wärme, Moor-Einmalpackungen zur Muskelentspannung und Durchblutung sowie gezielte Kältereize zur Entzündungshemmung.</p>
+            <p>
+              Rotlicht-Wärme, Moor-Einmalpackungen zur Muskelentspannung und Durchblutung sowie
+              gezielte Kältereize zur Entzündungshemmung.
+            </p>
           </article>
 
           <article class="therapy-card" data-category="physikalisch">
             <span class="tag">Physikalisch &amp; Wärme/Kälte</span>
             <h3>TRAComputer Extensionstherapie mit Tiefenwärme</h3>
-            <p>Entlastung der Wirbelsäule und Nervenwurzeln bei HWS-, BWS- und LWS-Beschwerden sowie Bandscheibenvorwölbungen oder -vorfällen.</p>
+            <p>
+              Entlastung der Wirbelsäule und Nervenwurzeln bei HWS-, BWS- und LWS-Beschwerden
+              sowie Bandscheibenvorwölbungen oder -vorfällen.
+            </p>
           </article>
-
-          <div id="empty-state" class="empty-state" hidden>
-            Keine passende Leistung gefunden. Filter zurücksetzen oder Suchbegriff ändern.
-          </div>
         </div>
       </div>
     </section>
 
     <section>
-      <div class="container wrap">
+      <div class="container">
         <div class="cta-box">
           <div>
             <span class="eyebrow">Direkte Rücksprache</span>
             <h2>Fragen zu Ihrem Rezept oder Terminwunsch?</h2>
             <p>
-              Rufen Sie uns direkt an oder schreiben Sie uns per WhatsApp – wir beraten Sie gerne persönlich.
+              Rufen Sie uns direkt an – wir beraten Sie gerne persönlich zur passenden Therapie.
             </p>
           </div>
           <div class="cta-actions">
-            <a class="btn btn-primary" href="tel:+49618229645">06182 2 96 45</a>
-            <a
-              class="btn btn-whatsapp"
-              href="https://wa.me/49618229645"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
-              </svg>
-              WhatsApp schreiben
-            </a>
+            <a class="btn btn-accent" href="tel:+4961726672377">+49 6172 6672377</a>
+         
           </div>
         </div>
       </div>
@@ -866,45 +761,40 @@ main section {
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
+    <div class="container">
       <div class="footer-grid">
         <div>
           <h4>Über uns</h4>
-          <p class="footer-note">
+          <p style="margin:0;font-size:0.94rem;">
             Umfangreiche physiotherapeutische Leistungen auf Grundlage von
             Heilmittelverordnungen (Rezept) aller gesetzlichen und privaten Krankenversicherungen.
           </p>
         </div>
-        
+        <div>
+          <h4>Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Willkommen</a></li>
+            <li><a href="physiotherapie.html">Physiotherapie</a></li>
+            <li><a href="praxis.html">Praxis</a></li>
+ 
+          </ul>
+        </div>
         <div>
           <h4>Direktkontakt</h4>
-          <p class="footer-note">
-            Für eine schnelle und persönliche Beratung empfehlen wir den telefonischen Kontakt oder WhatsApp:
-          </p>
           <ul class="footer-links">
-            <li><a class="footer-phone" href="tel:+49618229645">06182 2 96 45</a></li>
-            <li>
-              <a
-                class="footer-wa"
-                href="https://wa.me/49618229645"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <svg class="wa-icon" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.95L0 24l6.3-1.65a11.9 11.9 0 0 0 5.76 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88Zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35Z"/>
-                </svg>
-                WhatsApp schreiben
-              </a>
-            </li>
-            
+            <p style="margin: 0 0 0.75rem; font-size: 0.92rem; color: rgba(255, 255, 255, 0.78);">
+    Für eine schnelle und persönliche Beratung empfehlen wir den telefonischen Kontakt:
+            </p>
+            <li><a href="tel:+4961726672377">+49 6172 6672377</a></li>
+            <li><a href="kontakt.html">E-Mail schicken</a></li>
             <li><a href="impressum.html">Impressum</a></li>
             <li><a href="datenschutz.html">Datenschutz</a></li>
           </ul>
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span id="year"></span> PhysioTeam am Wasserturm</span>
-        <span>www.physiotherapie-seligenstadt.de</span>
+        <span>© <span id="year"></span> Physioteam am Kurpark</span>
+        <span>Website Info · Datenschutz · Kontakt · Impressum</span>
       </div>
     </div>
   </footer>
@@ -919,49 +809,22 @@ main section {
     });
 
     const filterButtons = document.querySelectorAll(".filter-btn");
-    const searchInput = document.getElementById("therapy-search");
-    const resultCount = document.getElementById("result-count");
-    const emptyState = document.getElementById("empty-state");
     const cards = document.querySelectorAll(".therapy-card");
-
-    let activeFilter = "all";
-
-    function updateCards() {
-      const query = (searchInput?.value || "").trim().toLowerCase();
-      let visible = 0;
-
-      cards.forEach((card) => {
-        const matchesCategory = activeFilter === "all" || card.dataset.category === activeFilter;
-        const matchesText = !query || card.textContent.toLowerCase().includes(query);
-        const show = matchesCategory && matchesText;
-        card.hidden = !show;
-        if (show) visible += 1;
-      });
-
-      if (emptyState) emptyState.hidden = visible > 0;
-      if (resultCount) {
-        resultCount.textContent =
-          visible === 1 ? "1 Leistung" : `${visible} Leistungen`;
-      }
-    }
 
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.filter || "all";
-        filterButtons.forEach((b) => {
-          const isActive = b === btn;
-          b.classList.toggle("is-active", isActive);
-          b.setAttribute("aria-pressed", String(isActive));
+        const filter = btn.dataset.filter;
+        filterButtons.forEach((b) => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+
+        cards.forEach((card) => {
+          const match = filter === "all" || card.dataset.category === filter;
+          card.hidden = !match;
         });
-        updateCards();
       });
     });
 
-    searchInput?.addEventListener("input", updateCards);
-
     document.getElementById("year").textContent = String(new Date().getFullYear());
   </script>
-
-<script src="../js/app.js"></script>
 </body>
 </html>
