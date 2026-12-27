@@ -1,1 +1,637 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kontakt &amp; Impressum | Physioteam am Kurpark</title>
+  <meta
+    name="description"
+    content="Kontaktzeiten, Adresse, Telefonnummer, Fremdsprachen, Ausfallhinweis, Anfahrt und Impressum des Physioteams am Kurpark."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --surface-soft: #eaf0f8;
+      --ink: #0e1f3d;
+      --muted: #4b5d7a;
+      --primary: #143366;
+      --primary-dark: #0c2144;
+      --accent: #c9a24b;
+      --accent-light: #f3e4be;
+      --border: #d8e0ec;
+      --radius: 14px;
+      --shadow-sm: 0 2px 10px rgba(14, 31, 61, 0.06);
+      --shadow-md: 0 14px 34px rgba(14, 31, 61, 0.14);
+      --container: 1160px;
+    }
 
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+      line-height: 1.2;
+      margin: 0;
+      letter-spacing: -0.02em;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container,
+    .wrap {
+      width: min(var(--container), calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Header (identisch zu physiotherapie.html & praxis.html) */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 74px;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .brand-name {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .nav-list {
+      display: flex;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      gap: 0.35rem;
+    }
+
+    .nav-list a {
+      display: inline-block;
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-list a:hover,
+    .nav-list a[aria-current="page"] {
+      background: var(--surface-soft);
+      color: var(--primary-dark);
+    }
+
+    .nav-list a[aria-current="page"] {
+      font-weight: 600;
+      box-shadow: inset 0 -2px 0 var(--accent);
+    }
+
+    .nav-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary-dark);
+      border-radius: 10px;
+      padding: 0.55rem 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero-sub {
+      padding: 4rem 0 3.25rem;
+      background:
+        radial-gradient(circle at 86% 18%, rgba(201, 162, 75, 0.2), transparent 44%),
+        radial-gradient(circle at 12% 88%, rgba(20, 51, 102, 0.3), transparent 48%),
+        linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub h1 {
+      font-size: clamp(2rem, 3.8vw, 2.85rem);
+      color: #ffffff;
+    }
+
+    .hero-sub p {
+      margin: 0.9rem 0 0;
+      max-width: 60ch;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 1.03rem;
+    }
+
+    section {
+      padding: 3.75rem 0;
+    }
+
+    .section-head {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-head .eyebrow {
+      color: #9b7a2c;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      color: var(--primary-dark);
+    }
+
+    .section-head p {
+      margin: 0.45rem 0 0;
+      color: var(--muted);
+      max-width: 60ch;
+    }
+
+    /* Info Grid */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .info-card h3 {
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.9rem;
+    }
+
+    .info-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.96rem;
+    }
+
+    .info-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--surface-soft);
+    }
+
+    .info-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .bullet-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.96rem;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 1.4rem;
+    }
+
+    .bullet-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.35;
+    }
+
+    address {
+      font-style: normal;
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    .phone-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.35rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .phone-link:hover {
+      color: #9b7a2c;
+    }
+
+    /* Hinweis Box */
+    .notice-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 1.75rem 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .notice-box h3 {
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.55rem;
+    }
+
+    .notice-box p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Map */
+    .map-frame {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .map-frame iframe {
+      display: block;
+      width: 100%;
+      height: 500px;
+      border: 0;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--primary-dark);
+      color: rgba(255, 255, 255, 0.86);
+      border-top: 3px solid var(--accent);
+      padding: 3rem 0 1.75rem;
+      margin-top: 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.2fr;
+      gap: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .footer-grid h3 {
+      margin: 0 0 0.75rem;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.94rem;
+    }
+
+    .footer-grid a:hover {
+      color: var(--accent-light);
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-top: 1.25rem;
+      font-size: 0.86rem;
+      color: rgba(255, 255, 255, 0.68);
+    }
+
+    /* Scrollup */
+    .scrollup {
+      position: fixed;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 40;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--primary-dark);
+      color: var(--accent);
+      border: 2px solid var(--accent);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+    }
+
+    .scrollup.is-visible {
+      display: inline-flex;
+    }
+
+    @media (max-width: 960px) {
+      .info-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-toggle {
+        display: inline-flex;
+      }
+
+      .nav-list {
+        display: none;
+        position: absolute;
+        top: 74px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        flex-direction: column;
+        padding: 1rem 1.25rem;
+      }
+
+      .nav-list.is-open {
+        display: flex;
+      }
+
+      .map-frame iframe {
+        height: 360px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-name">Physioteam am Kurpark</span>
+        <span class="brand-sub">Individuelle Physiotherapie &amp; Rehabilitation</span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="main-nav"
+      >
+        Menü
+      </button>
+
+      <nav id="main-nav" aria-label="Hauptnavigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Willkommen</a></li>
+          <li><a href="physiotherapie.html">Physiotherapie</a></li>
+          <li><a href="praxis.html">Praxis</a></li>
+          <li><a href="impressum.html" aria-current="page">Impressum</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-sub">
+      <div class="container">
+        <span class="eyebrow">Erreichbarkeit &amp; Rechtliches</span>
+        <h1>Kontakt und Impressum</h1>
+        <p>
+          Alle wichtigen Informationen zu Terminvereinbarungszeiten, Standort, telefonischer
+          Erreichbarkeit und Ausfallregelung auf einen Blick.
+        </p>
+      </div>
+    </section>
+
+    <section aria-labelledby="kontakt-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Praxisdaten</span>
+          <h2 id="kontakt-heading">So erreichen Sie uns</h2>
+          <p>Für eine schnelle und persönliche Beratung empfehlen wir den telefonischen Kontakt.</p>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <h3>Terminvereinbarungszeiten</h3>
+            <ul class="info-list">
+              <li><span>Montag</span><strong>09:30 – 13:00 Uhr</strong></li>
+              <li><span>Dienstag</span><strong>09:30 – 13:00 Uhr</strong></li>
+              <li><span>Mittwoch</span><strong>15:00 – 18:00 Uhr</strong></li>
+              <li><span>Donnerstag</span><strong>09:30 – 13:00 Uhr</strong></li>
+              <li><span>Freitag</span><strong>09:30 – 13:00 Uhr</strong></li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Adresse &amp; Telefon</h3>
+            <address>
+              <strong>PhysioTeam am Kurpark</strong><br />
+              Kaiser-Friedrich-Promenade 28<br />
+              D-61348 Bad Homburg v.d.H.
+            </address>
+            <div style="margin-top: 1.1rem;">
+              <span style="display:block;font-size:0.84rem;color:var(--muted);">Telefonnummer</span>
+              <a class="phone-link" href="tel:+4961726672377">
+                <span>&#9742;</span> +49 6172 667 23 77
+              </a>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <h3>Fremdsprachen</h3>
+            <ul class="bullet-list">
+              <li>Englisch</li>
+              <li>Arabisch</li>
+              <li>Russisch</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <h3>Direkte Rücksprache</h3>
+            <p style="margin:0;color:var(--muted);">
+              Sie haben Fragen zu Ihrem Rezept oder möchten einen Termin vereinbaren? Rufen Sie uns
+              direkt an – wir beraten Sie gerne persönlich.
+            </p>
+            <div style="margin-top:1.1rem;">
+              <a class="btn" href="tel:+4961726672377" style="display:inline-flex;padding:0.75rem 1.25rem;border-radius:10px;background:var(--accent);color:var(--primary-dark);font-weight:700;">
+                Jetzt anrufen
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section style="padding-top: 0;">
+      <div class="container">
+        <div class="notice-box">
+          <h3>Wichtiger Hinweis zur Terminabsage</h3>
+          <p>
+            Termine, die nicht wahrgenommen werden können, sind rechtzeitig (mindestens 24 Stunden
+            vorher) abzusagen. Sollten Sie einen Termin nicht oder nicht rechtzeitig absagen, sind
+            wir gehalten, Ihnen die ausgefallene Behandlungszeit gem. § 611 Satz 3 SGB nach den
+            gültigen Behandlungsentgelten der gesetzlichen oder privaten Krankenkassen in Rechnung
+            zu stellen.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="anfahrt" aria-labelledby="anfahrt-heading">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Standort</span>
+          <h2 id="anfahrt-heading">Hier können Sie uns schnell erreichen</h2>
+          <p>Kaiser-Friedrich-Promenade 28, 61348 Bad Homburg vor der Höhe</p>
+        </div>
+
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2552.372974367278!2d8.61539131566975!3d50.22893667944538!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bd079bde32ef1d%3A0xd1619b9fc3bc7c37!2sKaiser-Friedrich-Promenade%2028%2C%2061348%20Bad%20Homburg%20vor%20der%20H%C3%B6he!5e0!3m2!1sde!2sde!4v1636269481420!5m2!1sde!2sde"
+            title="Karte: PhysioTeam am Kurpark, Bad Homburg"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3>Über uns</h3>
+          <p style="margin:0;font-size:0.94rem;">
+            Wir bieten Ihnen umfangreiche physiotherapeutische Leistungen an. Die Behandlung
+            erfolgt auf Grundlage von Heilmittelverordnungen (Rezept) aller gesetzlichen und
+            privaten Krankenversicherungen.
+          </p>
+        </div>
+
+        <div>
+          <h3>Navigation</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Willkommen</a></li>
+            <li><a href="physiotherapie.html">Physiotherapie</a></li>
+            <li><a href="praxis.html">Praxis</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>Direktkontakt</h3>
+          <p style="margin:0 0 0.75rem;font-size:0.92rem;color:rgba(255,255,255,0.78);">
+            Für eine schnelle und persönliche Beratung empfehlen wir den telefonischen Kontakt:
+          </p>
+          <ul class="footer-links">
+            <li>
+              <a href="tel:+4961726672377" style="color:var(--accent-light);font-weight:600;">
+                +49 6172 667 23 77
+              </a>
+            </li>
+            <li><a href="mailto:info@physioteam.net">E-Mail schicken</a></li>
+            <li><a href="datenschutz.html">Datenschutz</a></li>
+            <li><a href="impressum.html">Impressum</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> Physioteam am Kurpark</span>
+        <span>Kaiser-Friedrich-Promenade 28 · 61348 Bad Homburg</span>
+      </div>
+    </div>
+  </footer>
+
+  <a href="#" id="arrow" class="scrollup" aria-label="Nach oben scrollen">↑</a>
+
+  <script>
+    const navToggle = document.querySelector(".nav-toggle");
+    const navList = document.querySelector(".nav-list");
+    navToggle?.addEventListener("click", () => {
+      const expanded = navToggle.getAttribute("aria-expanded") === "true";
+      navToggle.setAttribute("aria-expanded", String(!expanded));
+      navList?.classList.toggle("is-open");
+    });
+
+    const arrow = document.getElementById("arrow");
+    window.addEventListener("scroll", () => {
+      const scrolled = document.body.scrollTop > 120 || document.documentElement.scrollTop > 120;
+      arrow?.classList.toggle("is-visible", scrolled);
+    });
+
+    document.getElementById("year").textContent = String(new Date().getFullYear());
+  </script>
+</body>
+</html>
