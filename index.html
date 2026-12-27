@@ -133,21 +133,14 @@
     }
 
     .brand {
-      display: flex;
-      flex-direction: column;
-      gap: 0.1rem;
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
     }
 
-    .brand-name {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--primary-dark);
-    }
-
-    .brand-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .brand-logo {
+      height: 46px;
+      width: auto;
     }
 
     .nav-list {
@@ -572,7 +565,6 @@
         right: 0;
         background: var(--surface);
         border-bottom: 1px solid var(--border);
-        box-shadow: var(--shadow-sm);
         flex-direction: column;
         padding: 1rem 1.25rem;
       }
@@ -595,8 +587,8 @@
         width: min(var(--container), calc(100% - 1.5rem));
       }
 
-      .brand-name {
-        font-size: 0.94rem;
+      .brand-logo {
+        height: 40px;
       }
 
       .cta-row {
@@ -615,8 +607,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html">
-        <span class="brand-name">PhysioTeam am Wasserturm</span>
-        <span class="brand-sub">Individuelle Physiotherapie &amp; Rehabilitation</span>
+        <img class="brand-logo" src="./logo.png" alt="Logo PhysioTeam am Wasserturm" />
       </a>
 
       <button
