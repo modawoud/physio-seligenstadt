@@ -4,30 +4,724 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Impressum | PhysioTeam am Wasserturm Seligenstadt</title>
-  <meta name="description" content="Impressum: PhysioTeam am Wasserturm, Praxis für Physiotherapie in Seligenstadt.">
-  <link rel="stylesheet" href="../assets/css/style.css">
+  <meta name="description" content="Impressum: PhysioTeam am Wasserturm, Praxis für Physiotherapie Hasem Nazzal M.Sc.PT in Seligenstadt.">
   <script src="../assets/js/main.js" defer></script>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #fff;
+      --soft: #eaf0f8;
+      --ink: #0e1f3d;
+      --muted: #4b5d7a;
+      --primary: #143366;
+      --dark: #0c2144;
+      --accent: #c9a24b;
+      --light: #f3e4be;
+      --border: #d8e0ec;
+      --r: 16px;
+      --shadow: 0 10px 30px rgba(14, 31, 61, .09);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font: 1rem/1.65 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      overflow-wrap: break-word;
+    }
+
+    h1,
+    h2,
+    h3 {
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      color: var(--dark);
+      margin: 0 0 .6rem;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 6vw, 3.1rem);
+    }
+
+    h2 {
+      font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+    }
+
+    h3 {
+      font-size: 1.15rem;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    address {
+      font-style: normal;
+    }
+
+    .wrap,
+    .container {
+      width: min(1140px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+
+    main > section {
+      padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+    }
+
+    main > section + section {
+      padding-top: 0;
+    }
+
+    main > .hero,
+    main > .hero-sub,
+    main > .hero-home {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+      padding: clamp(2.75rem, 7vw, 5rem) 0;
+      background: radial-gradient(circle at 85% 15%, rgba(201, 162, 75, .22), transparent 45%), linear-gradient(135deg, var(--dark), var(--primary));
+      color: #fff;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    main > .hero + section,
+    main > .hero-sub + section,
+    main > .hero-home + section {
+      padding-top: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    .hero h1,
+    .hero-sub h1,
+    .hero-home h1 {
+      color: #fff;
+    }
+
+    h1 em {
+      color: var(--light);
+    }
+
+    .eyebrow {
+      display: block;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: .6rem;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 80px;
+      flex-wrap: nowrap;
+    }
+
+    .brand {
+      flex: 0 1 230px;
+      min-width: 0;
+    }
+
+    .brand img {
+      width: 100%;
+      height: auto;
+    }
+
+    .brand-name {
+      display: block;
+      font-weight: 700;
+      color: var(--dark);
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: .75rem;
+      color: var(--muted);
+    }
+
+    .nav-list {
+      display: flex;
+      gap: .25rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-list a {
+      display: block;
+      padding: .55rem .9rem;
+      border-radius: 10px;
+      font-weight: 500;
+      font-size: .93rem;
+      white-space: nowrap;
+    }
+
+    .nav-list a:hover,
+    .nav-list [aria-current] {
+      background: var(--soft);
+    }
+
+    .nav-list [aria-current] {
+      box-shadow: inset 0 -2px var(--accent);
+    }
+
+    .nav-toggle,
+    .nav-call {
+      display: none;
+    }
+
+    .nav-toggle {
+      flex: none;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: .5rem;
+      min-height: 48px;
+      padding: .7rem 1.4rem;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font: 600 .95rem inherit;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .btn-gold,
+    .btn-primary,
+    .btn-accent {
+      background: var(--accent);
+      color: var(--dark);
+    }
+
+    .btn-ghost {
+      border-color: #ffffff66;
+      color: #fff;
+    }
+
+    .btn-navy {
+      background: var(--dark);
+      color: #fff;
+    }
+
+    /* Gleichmäßige Boxen über volle Breite */
+    .imprint-stack {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .card,
+    .panel,
+    .cta-box {
+      width: 100%;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: var(--r);
+      box-shadow: var(--shadow);
+      padding: clamp(1.35rem, 3.5vw, 2rem);
+    }
+
+    .card-link {
+      font-weight: 600;
+      color: var(--primary);
+      padding: .2rem 0;
+      text-decoration: underline;
+      text-decoration-color: rgba(201, 162, 75, .65);
+      text-underline-offset: 3px;
+    }
+
+    .card-link:hover {
+      color: var(--dark);
+    }
+
+    .cta-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: #80621c;
+      margin-bottom: .35rem;
+    }
+
+    .meta-list {
+      display: grid;
+      gap: .65rem;
+      margin: 0;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: .5rem;
+      align-items: baseline;
+    }
+
+    .meta-row dt {
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .meta-row dd {
+      margin: 0;
+    }
+
+    .imprint-note {
+      margin: 1rem 0 0;
+      padding: .85rem 1rem;
+      background: var(--soft);
+      border-radius: 12px;
+      border-left: 3px solid var(--accent);
+      color: var(--dark);
+      font-size: .92rem;
+      font-weight: 500;
+    }
+
+    .imprint-last {
+      margin: 0;
+    }
+
+    .imprint-cta-text {
+      margin: 0;
+      color: var(--muted);
+      max-width: 72ch;
+    }
+
+    .law-list {
+      margin: 0 0 1rem;
+      padding-left: 1.2rem;
+    }
+
+    .law-list li {
+      margin-bottom: .6rem;
+    }
+
+    .law-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .law-list li::marker {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--dark);
+      color: #ffffffd9;
+      border-top: 3px solid var(--accent);
+      padding: 2.5rem 0 5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .footer-logo img {
+      width: min(100%, 300px);
+      height: auto;
+      background: #fff;
+      border-radius: 10px;
+      padding: .4rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .footer-links a {
+      display: inline-block;
+      padding: .35rem 0;
+    }
+
+    .footer-tel {
+      color: var(--light);
+      font-weight: 700;
+      font-size: 1.15rem;
+    }
+
+    .footer-bottom {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid #ffffff24;
+      font-size: .85rem;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Desktop Header */
+    @media (min-width: 1001px) {
+      .header-inner {
+        width: min(1200px, 100% - 3rem);
+        min-height: 92px;
+        gap: 2rem;
+      }
+
+      .brand {
+        flex: 0 0 240px;
+      }
+
+      .site-nav {
+        display: flex;
+        align-items: center;
+        gap: 1.75rem;
+      }
+
+      .nav-list {
+        gap: 1.75rem;
+        align-items: center;
+      }
+
+      .nav-list a,
+      .nav-list a:hover,
+      .nav-list [aria-current] {
+        padding: .5rem 0;
+        background: none;
+        border-radius: 0;
+        box-shadow: none;
+        border-bottom: 2px solid transparent;
+      }
+
+      .nav-list a:hover,
+      .nav-list [aria-current] {
+        border-color: var(--accent);
+      }
+
+      .site-nav .nav-call {
+        display: inline-flex;
+        margin: 0;
+        min-height: 44px;
+        white-space: nowrap;
+        background: var(--dark);
+        color: #fff;
+      }
+    }
+
+    /* Mobile & Tablet */
+    @media (max-width: 1000px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .brand {
+        flex-basis: 210px;
+      }
+
+      .nav-toggle {
+        display: grid;
+        place-content: center;
+        gap: 5px;
+        width: 48px;
+        height: 48px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--dark);
+        cursor: pointer;
+      }
+
+      .nav-toggle i {
+        width: 22px;
+        height: 2px;
+        border-radius: 2px;
+        background: #fff;
+        transition: .25s;
+      }
+
+      [aria-expanded=true] i:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+
+      [aria-expanded=true] i:nth-child(2) {
+        opacity: 0;
+      }
+
+      [aria-expanded=true] i:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      .site-nav {
+        position: absolute;
+        inset: 100% 0 auto;
+        max-height: calc(100dvh - 80px);
+        overflow: auto;
+        padding: .75rem 1.25rem 1.5rem;
+        background: var(--dark);
+        border-top: 3px solid var(--accent);
+        border-radius: 0 0 24px 24px;
+        box-shadow: 0 30px 60px #0c214466;
+        visibility: hidden;
+        opacity: 0;
+        transform: translateY(-12px);
+        transition: .25s;
+      }
+
+      .site-nav.is-open {
+        visibility: visible;
+        opacity: 1;
+        transform: none;
+      }
+
+      .nav-list {
+        flex-direction: column;
+        gap: 0;
+      }
+
+      .nav-list a {
+        display: flex;
+        justify-content: space-between;
+        padding: 1rem .75rem;
+        color: #fff;
+        font-size: 1.1rem;
+        border-bottom: 1px solid #ffffff1f;
+        border-radius: 0;
+      }
+
+      .nav-list a::after {
+        content: "›";
+        color: var(--accent);
+      }
+
+      .nav-list a:hover {
+        background: #ffffff14;
+      }
+
+      .nav-list [aria-current] {
+        background: #ffffff14;
+        color: var(--light);
+        box-shadow: inset 3px 0 var(--accent);
+        border-radius: 8px;
+      }
+
+      .nav-call {
+        display: flex;
+        margin-top: 1.25rem;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .footer-grid {
+        text-align: center;
+        justify-items: center;
+      }
+
+      .footer-logo img {
+        margin-inline: auto;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .meta-row {
+        grid-template-columns: 1fr;
+        gap: .15rem;
+      }
+
+      .cta-box .btn {
+        width: 100%;
+      }
+
+      .brand-sub {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+        animation: none !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../index.html"><img src="../assets/img/logo-header.png" width="600" height="176" alt="PhysioTeam am Wasserturm"></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Menü"><i></i><i></i><i></i></button>
-      <nav class="site-nav" aria-label="Hauptnavigation"><ul class="nav-list" id="main-nav"><li><a href="../index.html">Willkommen</a></li><li><a href="physiotherapie.html">Physiotherapie</a></li><li><a href="praxis.html">Praxis</a></li><li><a href="team.html">Team</a></li></ul><a class="btn btn-gold nav-call" href="tel:+49618229645">Jetzt anrufen</a></nav>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        <ul class="nav-list" id="main-nav">
+          <li><a href="../index.html">Willkommen</a></li>
+          <li><a href="physiotherapie.html">Physiotherapie</a></li>
+          <li><a href="praxis.html">Praxis</a></li>
+          <li><a href="team.html">Team</a></li>
+        </ul>
+        <a class="btn btn-gold nav-call" href="tel:+49618229645">Jetzt anrufen</a>
+      </nav>
     </div>
   </header>
+
   <main>
-<section class="hero-sub"><div class="wrap"><h1>Impressum</h1></div></section><section class="section"><div class="wrap">
-<p>PhysioTeam am Wasserturm<br>Hasem Nazzal M.Sc.PT<br>Kortenbacher Weg 2–10<br>63500 Seligenstadt</p>
-<p>Telefon: <a href="tel:+49618229645">06182 2 96 45</a><br>Fax: 06182 82 65 920<br>E-Mail: <mark>[BITTE ERGÄNZEN: E-Mail-Adresse]</mark></p>
-<p>Berufsbezeichnung: Physiotherapeut, Heilpraktiker <mark>[BITTE ERGÄNZEN: Verleihungsstaat, Aufsichtsbehörde, berufsrechtliche Regelungen]</mark><br>USt-IdNr.: <mark>[BITTE ERGÄNZEN: falls vorhanden]</mark></p>
-<h2>Terminabsage</h2><p>Bitte sagen Sie Termine mindestens 24 Stunden vorher ab. Nicht rechtzeitig abgesagte Termine können wir Ihnen gemäß § 615 BGB in Rechnung stellen.</p></div></section></main>
+    <section class="hero-sub">
+      <div class="wrap">
+        <span class="eyebrow">Rechtliche Angaben</span>
+        <h1>Impressum</h1>
+        <p>Gesetzliche Anbieterkennzeichnung und Pflichtangaben für das PhysioTeam am Wasserturm in Seligenstadt.</p>
+      </div>
+    </section>
+
+    <section class="team-stage">
+      <div class="wrap imprint-stack">
+        <article class="card">
+          <span class="tag">Anbieter</span>
+          <h2>PhysioTeam am Wasserturm</h2>
+          <address>
+            <strong>Hasem Nazzal M.Sc.PT</strong><br>
+            Kortenbacher Weg 2–10<br>
+            63500 Seligenstadt
+          </address>
+          <p class="imprint-note">
+            Praxis für Physiotherapie · Gesetzliche und private Heilmittelverordnungen.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="tag">Kontakt</span>
+          <h2>Direktkontakt</h2>
+          <dl class="meta-list">
+            <div class="meta-row">
+              <dt>Telefon</dt>
+              <dd><a class="card-link" href="tel:+49618229645">06182 2 96 45</a></dd>
+            </div>
+            <div class="meta-row">
+              <dt>Fax</dt>
+              <dd>06182 82 65 920</dd>
+            </div>
+            <div class="meta-row">
+              <dt>E-Mail</dt>
+              <dd><a class="card-link" href="mailto:info@physiotherapie-seligenstadt.de">info@physiotherapie-seligenstadt.de</a></dd>
+            </div>
+          </dl>
+          <p class="imprint-note">
+            Terminvereinbarungen und -absagen können nicht per E-Mail bearbeitet werden – bitte rufen Sie uns direkt an.
+          </p>
+        </article>
+
+        <article class="panel">
+          <span class="tag">Gesetzliche Grundlagen</span>
+          <h2>Berufsrechtliche Regelungen</h2>
+          <ul class="law-list">
+            <li>
+              <strong>Heilpraktikergesetz:</strong> „Gesetz über die berufsmäßige Ausübung der Heilkunde ohne Bestallung“ vom 17.02.1939, geändert durch Art. 53 des EGStGB vom 02.03.1974 (BGBl. I S. 469).
+            </li>
+            <li>
+              <strong>Masseur- und Physiotherapeutengesetz (MPhG):</strong> Gesetz vom 26. Mai 1994 (BGBl. I S. 1084), zuletzt geändert durch Artikel 17d des Gesetzes vom 23. Dezember 2016 (BGBl. I S. 3191).
+            </li>
+          </ul>
+          <p class="imprint-last">
+            Aktuelle Gesetzestexte finden Sie unter
+            <a class="card-link" href="https://www.gesetze-im-internet.de" target="_blank" rel="noopener noreferrer">www.gesetze-im-internet.de</a>
+            über die Stichwort- oder Titelsuche.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="tag">Aufsicht</span>
+          <h2>Zuständige Aufsichtsbehörde</h2>
+          <address>
+            <strong>Gesundheitsaufsicht Kreis Offenbach</strong><br>
+            Fachdienst Gefahrenabwehr- und Gesundheitszentrum<br>
+            Gottlieb-Daimler-Straße 10<br>
+            63128 Dietzenbach
+          </address>
+        </article>
+
+        <article class="card">
+          <span class="tag">Redaktion</span>
+          <h2>Verantwortlich für den Inhalt</h2>
+          <p class="imprint-last">
+            Inhaltlich verantwortlich gemäß § 18 Abs. 2 MStV / § 55 Abs. 2 RStV:<br>
+            <strong>Hasem Nazzal M.Sc.PT</strong>, Kortenbacher Weg 2–10, 63500 Seligenstadt
+          </p>
+        </article>
+
+        <article class="cta-box">
+          <div>
+            <span class="tag">Organisation</span>
+            <h2>Terminabsage</h2>
+            <p class="imprint-cta-text">
+              Bitte sagen Sie vereinbarte Termine mindestens 24 Stunden im Voraus telefonisch ab. Nicht rechtzeitig abgesagte Termine können gemäß § 615 BGB als Ausfallhonorar berechnet werden.
+            </p>
+          </div>
+          <a class="btn btn-gold" href="tel:+49618229645">06182 2 96 45</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-logo"><img src="../assets/img/logo.png" alt="Logo PhysioTeam am Wasserturm"></div>
         <address>Kortenbacher Weg 2–10<br>63500 Seligenstadt</address>
-        <div><h3>Direktkontakt</h3><p>Für eine schnelle und persönliche Beratung empfehlen wir den telefonischen Kontakt:</p><ul class="footer-links"><li><a class="footer-tel" href="tel:+49618229645">06182 2 96 45</a></li><li><a href="kontakt.html">Kontaktseite</a></li><li><a href="impressum.html">Impressum</a></li><li><a href="datenschutz.html">Datenschutz</a></li></ul></div>
+        <div>
+          <h3>Direktkontakt</h3>
+          <p>Für eine schnelle und persönliche Beratung empfehlen wir den telefonischen Kontakt:</p>
+          <ul class="footer-links">
+            <li><a class="footer-tel" href="tel:+49618229645">06182 2 96 45</a></li>
+            
+          <li><a href="impressum.html" aria-current="page">Impressum</a></li>
+            <li><a href="datenschutz.html">Datenschutz</a></li>
+          </ul>
+        </div>
       </div>
       <div class="footer-bottom">© <span class="year"></span> PhysioTeam am Wasserturm</div>
     </div>
