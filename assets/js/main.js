@@ -69,3 +69,37 @@ form?.addEventListener("submit", async (event) => {
     button.disabled = false;
   }
 });
+
+// Foto-Animation im Startbereich: nutzt praxis-1 bis praxis-4, sonst das Teamfoto
+const hero = $(".hero-home");
+if (hero) {
+  const load = (name) =>
+    new Promise((resolve) => {
+      const img = new Image();
+      img.onload = () => resolve(img.src);
+      img.onerror = () => resolve(null);
+      img.src = `assets/img/${name}.jpg`;
+    });
+  Promise.all([1, 2, 3, 4].map((i) => load(`praxis-${i}`))).then((found) => {
+    let photos = found.filter(Boolean);
+    if (!photos.length) {
+      photos = ["assets/img/team.jpg"];
+      hero.classList.add("photo-only");
+    }
+    const slides = photos.map((src) => {
+      const slide = document.createElement("div");
+      slide.className = "hero-slide";
+      slide.style.backgroundImage = `url("${src}")`;
+      hero.prepend(slide);
+      return slide;
+    });
+    let current = 0;
+    slides[0].classList.add("is-active");
+    if (slides.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    setInterval(() => {
+      slides[current].classList.remove("is-active");
+      current = (current + 1) % slides.length;
+      slides[current].classList.add("is-active");
+    }, 6000);
+  });
+}
